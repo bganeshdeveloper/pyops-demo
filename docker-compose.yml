@@ -1,0 +1,57 @@
+# Values come from a .env file beside this one. Ports bind to localhost; put nginx or Caddy in front for HTTPS.
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment: { POSTGRES_USER: pyops, POSTGRES_DB: pyops, POSTGRES_PASSWORD: "${DB_PASSWORD:?set DB_PASSWORD}" }
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U pyops"], interval: 5s, retries: 10 }
+  api:
+    build: ./api
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      DATABASE_URL: postgres://pyops:${DB_PASSWORD}@db:5432/pyops
+      SESSION_SECRET: ${SESSION_SECRET:?}
+      INTERNAL_KEY: ${INTERNAL_KEY:?}
+      ADMIN_ORIGIN: ${ADMIN_ORIGIN:?}
+      TRUST_PROXY: "1"
+      UPLOAD_DIR: /app/uploads
+      SMTP_URL: ${SMTP_URL:-}
+      NOTIFY_TO: ${NOTIFY_TO:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    ports: ["127.0.0.1:4000:4000"]
+    volumes: [uploads:/app/uploads]
+  web:
+    build:
+      context: ./web
+      args:
+        API_URL: http://api:4000
+        NEXT_PUBLIC_SITE_URL: ${SITE_URL:?}
+        NEXT_PUBLIC_EMAIL: ${EMAIL:-}
+        NEXT_PUBLIC_PHONE: ${PHONE:-}
+        NEXT_PUBLIC_WHATSAPP: ${WHATSAPP:-}
+        NEXT_PUBLIC_ADDRESS: ${ADDRESS:-}
+        NEXT_PUBLIC_LINKEDIN: ${LINKEDIN:-}
+        NEXT_PUBLIC_GITHUB: ${GITHUB:-}
+        NEXT_PUBLIC_INSTAGRAM: ${INSTAGRAM:-}
+        NEXT_PUBLIC_FACEBOOK: ${FACEBOOK:-}
+        NEXT_PUBLIC_YOUTUBE: ${YOUTUBE:-}
+        NEXT_PUBLIC_BEHANCE: ${BEHANCE:-}
+        NEXT_PUBLIC_X: ${X:-}
+        NEXT_PUBLIC_GA_ID: ${GA_ID:-}
+    restart: unless-stopped
+    depends_on: { api: { condition: service_healthy } }
+    environment: { API_URL: http://api:4000, INTERNAL_KEY: "${INTERNAL_KEY:?}", WEB_TESTIMONIAL_VIDEO_URL: "${WEB_TESTIMONIAL_VIDEO_URL:-}", WEB_TESTIMONIAL_POSTER_URL: "${WEB_TESTIMONIAL_POSTER_URL:-}" }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 10s
+      retries: 12
+    ports: ["127.0.0.1:3000:3000"]
+volumes: { db: {}, uploads: {} }
