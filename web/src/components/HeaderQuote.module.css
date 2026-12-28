@@ -1,0 +1,28 @@
+.quoteButton {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.shineLayer {
+  position: absolute;
+  z-index: 2;
+  top: -40%;
+  bottom: -40%;
+  left: -65%;
+  width: 55%;
+  transform: skewX(-24deg);
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 3%, rgba(255,255,255,.34) 34%, rgba(255,255,255,.88) 50%, rgba(255,255,255,.34) 66%, transparent 97%);
+  opacity: 0;
+  animation: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .quoteButton:hover .shineLayer { opacity: 1; animation: quoteShineSweep 0.9s ease-out both; }
+}
+@keyframes quoteShineSweep {
+  0% { left: -65%; }
+  100% { left: 145%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quoteButton:hover .shineLayer { animation: none; opacity: 0; }
+}

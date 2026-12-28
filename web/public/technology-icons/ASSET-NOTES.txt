@@ -1,0 +1,5 @@
+Technology logo PNGs are derived from the project owner's supplied icons.zip. CI/CD uses GitHub Actions as a representative CI/CD tool. Exact tool logos appear only beside matching technology names and the WordPress brand. Unmatched conceptual technology names remain text. Other website sections use the original generic interface SVG icons, not unrelated technology logos. The separately supplied PyOps company logo remains in the header, footer and favicon.
+
+Trademarks belong to their respective owners. The provided icon archive did not include a license file; confirm redistribution terms before publishing. The previous Font Awesome license is retained for historical attribution.
+
+Web application technology stack: 16 additional SVG files are exact copies from the owner-provided icons.zip. Scrum, Kanban, Extreme Programming, DevOps, TDD, BDD and Agile are original generic methodology symbols (not third-party trademarks). Existing PNG artwork is retained.
