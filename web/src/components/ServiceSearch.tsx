@@ -22,7 +22,7 @@ export default function ServiceSearch({ cats }: { cats: Category[] }) {
           <section key={c.slug} className="grid gap-5 border-t border-line py-10 lg:grid-cols-[20rem_minmax(0,1fr)]">
             <div><Icon name={c.icon} /><h2 className="mt-3 text-2xl font-semibold"><Link href={`/services/${c.slug}`} className="hover:text-cobalt">{c.name}</Link></h2><p className="mt-2 text-sm text-muted">{c.intro}</p></div>
             <ul className="grid content-start gap-2 sm:grid-cols-2">
-              {c.services.map((s) => <li key={s.slug}><Link href={`/services/${c.slug}/${s.slug}`} className="block h-full rounded-xl border border-line bg-white px-4 py-3 text-sm font-medium hover:border-cobalt">{s.name}</Link></li>)}
+              {c.services.map((s) => <li data-motion-card key={s.slug}><Link href={`/services/${c.slug}/${s.slug}`} className="block h-full rounded-xl border border-line bg-white px-4 py-3 text-sm font-medium hover:border-cobalt">{s.name}</Link></li>)}
             </ul>
           </section>
         ))}

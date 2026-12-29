@@ -78,7 +78,7 @@ r.get("/:res", wrap(async (req, res) => {
   const page = Math.max(1, parseInt(req.query.page, 10) || 1);
   const rows = await q(`SELECT * FROM ${t} ORDER BY id DESC LIMIT 51 OFFSET $1`, [(page - 1) * 50]);
   const cell = (row) => `<tr><td><a href="/admin/${t}/${row.id}">${esc(row[req.def.title])}</a></td><td>${esc(row.status ?? row.slug ?? row.role ?? "")}</td><td>${"published" in row ? (row.published ? "Published" : "Draft") : esc(row.created_at?.toISOString().slice(0, 10) ?? "")}</td></tr>`;
-  res.send(layout(req, t, `${req.def.noCreate ? "" : `<a class="btn" href="/admin/${t}/new">Add new</a>`}<table>${rows.slice(0, 50).map(cell).join("")}</table>${rows.length ? "" : "<p>Nothing here yet.</p>"}${page > 1 ? `<a href="?page=${page - 1}">Newer</a> ` : ""}${rows.length > 50 ? `<a href="?page=${page + 1}">Older</a>` : ""}`));
+  res.send(layout(req, t, `${req.def.noCreate ? "" : `<a class="btn" href="/admin/${t}/new">Add new</a>`}<div class="admin-table-scroll" role="region" aria-label="${esc(t)} list" tabindex="0"><table>${rows.slice(0, 50).map(cell).join("")}</table></div>${rows.length ? "" : "<p>Nothing here yet.</p>"}${page > 1 ? `<a href="?page=${page - 1}">Newer</a> ` : ""}${rows.length > 50 ? `<a href="?page=${page + 1}">Older</a>` : ""}`));
 }));
 
 async function render(req, row, error) {

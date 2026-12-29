@@ -1,0 +1,78 @@
+/* The original Website Development hero supplies the background, typography,
+   button styles, spacing and strip. These adjustments are scoped exclusively
+   to the 47 PDF reference heroes and accommodate their individual illustrations. */
+.hero .grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+}
+.hero .title {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.hero .art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Blend into the full-width purple hero instead of appearing as a separate card. */
+  isolation: auto;
+}
+.hero .art img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: clamp(240px, 26vw, 355px);
+  object-fit: contain;
+  border-radius: 0;
+  mix-blend-mode: normal;
+  mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent),
+    linear-gradient(to bottom, transparent, #000 16%, #000 86%, transparent);
+  mask-composite: intersect;
+}
+.hero .benefits {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.hero .benefits li {
+  justify-content: center;
+  min-height: 48px;
+  padding-inline: clamp(8px, 1.3vw, 20px);
+  gap: clamp(8px, 1vw, 14px);
+}
+.hero .benefits li span {
+  max-width: none;
+  min-width: 0;
+}
+.hero .icon {
+  width: clamp(26px, 2.5vw, 36px);
+  height: clamp(26px, 2.5vw, 36px);
+  object-fit: contain;
+  flex: none;
+}
+@media (max-width: 900px) {
+  .hero .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .hero .art {
+    width: min(100%, 580px);
+    justify-self: center;
+  }
+  .hero .art img {
+    max-height: 360px;
+  }
+  .hero .benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px;
+    padding: 10px;
+  }
+  .hero .benefits li {
+    justify-content: flex-start;
+    border: 0 !important;
+    background: #f8f5ff;
+    border-radius: 10px;
+    min-height: 52px;
+  }
+}
+@media (max-width: 380px) {
+  .hero .benefits {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}

@@ -1,0 +1,1741 @@
+{
+  "/services/ai-automation/ai-powered-web-applications": {
+    "categoryLabel": "AI & Automation",
+    "crumbLabel": "AI-Powered Web Applications",
+    "title": "AI-Powered Web",
+    "accent": "Applications",
+    "titleSize": 49,
+    "description": [
+      "Enhance web applications with AI-assisted features,",
+      "intelligent data processing and integrated experiences",
+      "aligned with business goals."
+    ],
+    "art": "ai-automation/ai-powered-web-applications.png",
+    "width": 512,
+    "height": 400,
+    "benefits": [
+      {
+        "title": "AI-Assisted",
+        "subtitle": "Features",
+        "icon": "179fdee2b89a.png"
+      },
+      {
+        "title": "Web Application",
+        "subtitle": "Integration",
+        "icon": "5d55b025c3c4.png"
+      },
+      {
+        "title": "Data",
+        "subtitle": "Processing",
+        "icon": "f7dfe265cb90.png"
+      },
+      {
+        "title": "Responsible",
+        "subtitle": "Access Controls",
+        "icon": "0d64edd95371.png"
+      }
+    ]
+  },
+  "/services/ai-automation/ai-chatbot-integration": {
+    "categoryLabel": "AI & Automation",
+    "crumbLabel": "AI Chatbot Integration",
+    "title": "AI Chatbot",
+    "accent": "Integration",
+    "titleSize": 49,
+    "description": [
+      "Integrate conversational AI assistants into websites",
+      "and applications to help users find information and",
+      "streamline routine interactions."
+    ],
+    "art": "ai-automation/ai-chatbot-integration.png",
+    "width": 512,
+    "height": 400,
+    "benefits": [
+      {
+        "title": "Conversational",
+        "subtitle": "AI Integration",
+        "icon": "0c0db351543c.png"
+      },
+      {
+        "title": "Knowledge",
+        "subtitle": "Workflows",
+        "icon": "0f3e11ff686a.png"
+      },
+      {
+        "title": "Website",
+        "subtitle": "Integration",
+        "icon": "432ec5b05c92.png"
+      },
+      {
+        "title": "Human",
+        "subtitle": "Escalation",
+        "icon": "0d64edd95371.png"
+      }
+    ]
+  },
+  "/services/ai-automation/generative-ai-integration": {
+    "categoryLabel": "AI & Automation",
+    "crumbLabel": "Generative AI Integration",
+    "title": "Generative AI",
+    "accent": "Integration",
+    "titleSize": 49,
+    "description": [
+      "Connect generative AI capabilities to applications for",
+      "assisted content creation, information synthesis and",
+      "configurable business workflows."
+    ],
+    "art": "ai-automation/generative-ai-integration.png",
+    "width": 512,
+    "height": 367,
+    "benefits": [
+      {
+        "title": "Generative AI",
+        "subtitle": "Capabilities",
+        "icon": "179fdee2b89a.png"
+      },
+      {
+        "title": "Model API",
+        "subtitle": "Integration",
+        "icon": "5d55b025c3c4.png"
+      },
+      {
+        "title": "Content",
+        "subtitle": "Workflows",
+        "icon": "2871b5ddae39.png"
+      },
+      {
+        "title": "Output",
+        "subtitle": "Review",
+        "icon": "0f3e11ff686a.png"
+      }
+    ]
+  },
+  "/services/ai-automation/ai-content-automation": {
+    "categoryLabel": "AI & Automation",
+    "crumbLabel": "AI Content Automation",
+    "title": "AI Content",
+    "accent": "Automation",
+    "titleSize": 49,
+    "description": [
+      "Streamline content production with AI-assisted",
+      "drafting, structured templates, review steps and",
+      "configurable publishing workflows."
+    ],
+    "art": "ai-automation/ai-content-automation.png",
+    "width": 512,
+    "height": 367,
+    "benefits": [
+      {
+        "title": "AI-Assisted",
+        "subtitle": "Drafting",
+        "icon": "179fdee2b89a.png"
+      },
+      {
+        "title": "Content",
+        "subtitle": "Templates",
+        "icon": "ed5cb91d80df.png"
+      },
+      {
+        "title": "Review &",
+        "subtitle": "Approval",
+        "icon": "cb08a2fff85a.png"
+      },
+      {
+        "title": "Content",
+        "subtitle": "Workflows",
+        "icon": "bb2940eb179d.png"
+      }
+    ]
+  },
+  "/services/ai-automation/business-process-automation": {
+    "categoryLabel": "AI & Automation",
+    "crumbLabel": "Business Process Automation",
+    "title": "Business Process",
+    "accent": "Automation",
+    "titleSize": 49,
+    "description": [
+      "Reduce repetitive operational work through",
+      "connected systems, configurable automation rules",
+      "and well-defined approval processes."
+    ],
+    "art": "ai-automation/business-process-automation.png",
+    "width": 512,
+    "height": 383,
+    "benefits": [
+      {
+        "title": "Process",
+        "subtitle": "Integration",
+        "icon": "0c0db351543c.png"
+      },
+      {
+        "title": "Task",
+        "subtitle": "Automation",
+        "icon": "9e7caa7ebe1d.png"
+      },
+      {
+        "title": "Approval",
+        "subtitle": "Workflows",
+        "icon": "cb08a2fff85a.png"
+      },
+      {
+        "title": "Operational",
+        "subtitle": "Visibility",
+        "icon": "f8075d8545ad.png"
+      }
+    ]
+  },
+  "/services/ai-automation/api-based-ai-solutions": {
+    "categoryLabel": "AI & Automation",
+    "crumbLabel": "API-Based AI Solutions",
+    "title": "API-Based AI",
+    "accent": "Solutions",
+    "titleSize": 49,
+    "description": [
+      "Integrate AI services through APIs with structured",
+      "requests, application connectivity and practical",
+      "oversight of automated outputs."
+    ],
+    "art": "ai-automation/api-based-ai-solutions.png",
+    "width": 512,
+    "height": 383,
+    "benefits": [
+      {
+        "title": "AI API",
+        "subtitle": "Integration",
+        "icon": "432ec5b05c92.png"
+      },
+      {
+        "title": "Service",
+        "subtitle": "Connectivity",
+        "icon": "c01a0fa55be4.png"
+      },
+      {
+        "title": "Data",
+        "subtitle": "Processing",
+        "icon": "f7dfe265cb90.png"
+      },
+      {
+        "title": "Access & Usage",
+        "subtitle": "Controls",
+        "icon": "0d64edd95371.png"
+      }
+    ]
+  },
+  "/services/ai-automation/intelligent-workflow-systems": {
+    "categoryLabel": "AI & Automation",
+    "crumbLabel": "Intelligent Workflow Systems",
+    "title": "Intelligent Workflow",
+    "accent": "Systems",
+    "titleSize": 49,
+    "description": [
+      "Build connected workflows that combine automation,",
+      "decision rules and AI-assisted tasks with clear",
+      "monitoring and review points."
+    ],
+    "art": "ai-automation/intelligent-workflow-systems.png",
+    "width": 512,
+    "height": 386,
+    "benefits": [
+      {
+        "title": "Workflow",
+        "subtitle": "Orchestration",
+        "icon": "0c0db351543c.png"
+      },
+      {
+        "title": "AI-Assisted",
+        "subtitle": "Decisions",
+        "icon": "40ac3126c75d.png"
+      },
+      {
+        "title": "Review",
+        "subtitle": "Steps",
+        "icon": "cb08a2fff85a.png"
+      },
+      {
+        "title": "Process",
+        "subtitle": "Monitoring",
+        "icon": "f8075d8545ad.png"
+      }
+    ]
+  },
+  "/services/ecommerce-automation/custom-e-commerce-platforms": {
+    "categoryLabel": "E-commerce Automation",
+    "crumbLabel": "Custom E-commerce Platforms",
+    "title": "Custom E-commerce",
+    "accent": "Platforms",
+    "titleSize": 49,
+    "description": [
+      "Build tailored online commerce platforms with product",
+      "catalogs, integrated checkout and scalable",
+      "management tools for your business."
+    ],
+    "art": "ecommerce-automation/custom-e-commerce-platforms.png",
+    "width": 512,
+    "height": 320,
+    "benefits": [
+      {
+        "title": "Custom",
+        "subtitle": "Storefront",
+        "icon": "71c5bf21648f.png"
+      },
+      {
+        "title": "Product",
+        "subtitle": "Management",
+        "icon": "f0fb45626bde.png"
+      },
+      {
+        "title": "Payment",
+        "subtitle": "Integration",
+        "icon": "d6a0b1dc93b5.png"
+      },
+      {
+        "title": "Scalable",
+        "subtitle": "Architecture",
+        "icon": "ed5cb91d80df.png"
+      }
+    ]
+  },
+  "/services/ecommerce-automation/order-management-systems": {
+    "categoryLabel": "E-commerce Automation",
+    "crumbLabel": "Order Management Systems",
+    "title": "Order Management",
+    "accent": "Systems",
+    "titleSize": 49,
+    "description": [
+      "Streamline order processing through centralized",
+      "orders, fulfillment workflows, status tracking and",
+      "reporting tools."
+    ],
+    "art": "ecommerce-automation/order-management-systems.png",
+    "width": 512,
+    "height": 320,
+    "benefits": [
+      {
+        "title": "Order",
+        "subtitle": "Processing",
+        "icon": "00c02e4cf5dd.png"
+      },
+      {
+        "title": "Fulfillment",
+        "subtitle": "Workflows",
+        "icon": "a40df0ea474c.png"
+      },
+      {
+        "title": "Status",
+        "subtitle": "Tracking",
+        "icon": "0c0db351543c.png"
+      },
+      {
+        "title": "Order",
+        "subtitle": "Reporting",
+        "icon": "f8075d8545ad.png"
+      }
+    ]
+  },
+  "/services/ecommerce-automation/inventory-management-systems": {
+    "categoryLabel": "E-commerce Automation",
+    "crumbLabel": "Inventory Management Systems",
+    "title": "Inventory Management",
+    "accent": "Systems",
+    "titleSize": 46,
+    "description": [
+      "Organize stock, track inventory movements and",
+      "improve visibility across products, warehouses and",
+      "replenishment processes."
+    ],
+    "art": "ecommerce-automation/inventory-management-systems.png",
+    "width": 512,
+    "height": 310,
+    "benefits": [
+      {
+        "title": "Stock",
+        "subtitle": "Tracking",
+        "icon": "f7dfe265cb90.png"
+      },
+      {
+        "title": "Warehouse",
+        "subtitle": "Management",
+        "icon": "8ab17b29fa2a.png"
+      },
+      {
+        "title": "Inventory",
+        "subtitle": "Synchronization",
+        "icon": "0c0db351543c.png"
+      },
+      {
+        "title": "Stock",
+        "subtitle": "Reporting",
+        "icon": "f8075d8545ad.png"
+      }
+    ]
+  },
+  "/services/ecommerce-automation/customer-management-systems": {
+    "categoryLabel": "E-commerce Automation",
+    "crumbLabel": "Customer Management Systems",
+    "title": "Customer Management",
+    "accent": "Systems",
+    "titleSize": 46,
+    "description": [
+      "Centralize customer records, interactions and service",
+      "history to support organized relationships and",
+      "efficient customer operations."
+    ],
+    "art": "ecommerce-automation/customer-management-systems.png",
+    "width": 512,
+    "height": 310,
+    "benefits": [
+      {
+        "title": "Customer",
+        "subtitle": "Profiles",
+        "icon": "f7dfe265cb90.png"
+      },
+      {
+        "title": "Interaction",
+        "subtitle": "History",
+        "icon": "c01a0fa55be4.png"
+      },
+      {
+        "title": "Service",
+        "subtitle": "Workflows",
+        "icon": "cb08a2fff85a.png"
+      },
+      {
+        "title": "Data",
+        "subtitle": "Access Controls",
+        "icon": "0d64edd95371.png"
+      }
+    ]
+  },
+  "/services/ecommerce-automation/user-management-systems": {
+    "categoryLabel": "E-commerce Automation",
+    "crumbLabel": "User Management Systems",
+    "title": "User Management",
+    "accent": "Systems",
+    "titleSize": 49,
+    "description": [
+      "Manage user accounts and permissions with clear",
+      "role-based controls, structured profiles and efficient",
+      "account administration."
+    ],
+    "art": "ecommerce-automation/user-management-systems.png",
+    "width": 512,
+    "height": 302,
+    "benefits": [
+      {
+        "title": "User",
+        "subtitle": "Profiles",
+        "icon": "f7dfe265cb90.png"
+      },
+      {
+        "title": "Role-Based",
+        "subtitle": "Access",
+        "icon": "0d64edd95371.png"
+      },
+      {
+        "title": "Account",
+        "subtitle": "Management",
+        "icon": "cb08a2fff85a.png"
+      },
+      {
+        "title": "Permission",
+        "subtitle": "Controls",
+        "icon": "5d55b025c3c4.png"
+      }
+    ]
+  },
+  "/services/ecommerce-automation/crm-development": {
+    "categoryLabel": "E-commerce Automation",
+    "crumbLabel": "CRM Development",
+    "title": "CRM",
+    "accent": "Development",
+    "titleSize": 49,
+    "description": [
+      "Build custom CRM solutions that organize leads,",
+      "customer relationships, sales activities and follow-up",
+      "workflows in one place."
+    ],
+    "art": "ecommerce-automation/crm-development.png",
+    "width": 512,
+    "height": 302,
+    "benefits": [
+      {
+        "title": "Lead",
+        "subtitle": "Management",
+        "icon": "0c0db351543c.png"
+      },
+      {
+        "title": "Customer",
+        "subtitle": "Records",
+        "icon": "f0fb45626bde.png"
+      },
+      {
+        "title": "Sales",
+        "subtitle": "Pipeline",
+        "icon": "b822a2f0796b.png"
+      },
+      {
+        "title": "Follow-Up",
+        "subtitle": "Workflows",
+        "icon": "0f3e11ff686a.png"
+      }
+    ]
+  },
+  "/services/ecommerce-automation/erp-solutions": {
+    "categoryLabel": "E-commerce Automation",
+    "crumbLabel": "ERP Solutions",
+    "title": "ERP",
+    "accent": "Solutions",
+    "titleSize": 49,
+    "description": [
+      "Connect business operations in a unified ERP system",
+      "with integrated modules for inventory, finance,",
+      "reporting and process management."
+    ],
+    "art": "ecommerce-automation/erp-solutions.png",
+    "width": 512,
+    "height": 303,
+    "benefits": [
+      {
+        "title": "Integrated",
+        "subtitle": "Modules",
+        "icon": "2871b5ddae39.png"
+      },
+      {
+        "title": "Centralized",
+        "subtitle": "Data",
+        "icon": "f0fb45626bde.png"
+      },
+      {
+        "title": "Business",
+        "subtitle": "Operations",
+        "icon": "cb08a2fff85a.png"
+      },
+      {
+        "title": "Reporting &",
+        "subtitle": "Insights",
+        "icon": "f8075d8545ad.png"
+      }
+    ]
+  },
+  "/services/ecommerce-automation/payment-gateway-integration": {
+    "categoryLabel": "E-commerce Automation",
+    "crumbLabel": "Payment Gateway Integration",
+    "title": "Payment Gateway",
+    "accent": "Integration",
+    "titleSize": 49,
+    "description": [
+      "Connect applications to payment gateways with",
+      "secure checkout flows, transaction status handling",
+      "and reliable integration workflows."
+    ],
+    "art": "ecommerce-automation/payment-gateway-integration.png",
+    "width": 512,
+    "height": 303,
+    "benefits": [
+      {
+        "title": "Secure",
+        "subtitle": "Checkout",
+        "icon": "d6a0b1dc93b5.png"
+      },
+      {
+        "title": "Payment API",
+        "subtitle": "Integration",
+        "icon": "5d55b025c3c4.png"
+      },
+      {
+        "title": "Transaction",
+        "subtitle": "Tracking",
+        "icon": "cb08a2fff85a.png"
+      },
+      {
+        "title": "Gateway",
+        "subtitle": "Connectivity",
+        "icon": "c01a0fa55be4.png"
+      }
+    ]
+  },
+  "/services/ecommerce-automation/invoice-and-billing-systems": {
+    "categoryLabel": "E-commerce Automation",
+    "crumbLabel": "Invoice & Billing Systems",
+    "title": "Invoice & Billing",
+    "accent": "Systems",
+    "titleSize": 49,
+    "description": [
+      "Simplify invoicing and billing with structured invoices,",
+      "payment records, calculation workflows and",
+      "organized financial reporting."
+    ],
+    "art": "ecommerce-automation/invoice-and-billing-systems.png",
+    "width": 512,
+    "height": 301,
+    "benefits": [
+      {
+        "title": "Invoice",
+        "subtitle": "Generation",
+        "icon": "00c02e4cf5dd.png"
+      },
+      {
+        "title": "Billing",
+        "subtitle": "Records",
+        "icon": "f0fb45626bde.png"
+      },
+      {
+        "title": "Payment",
+        "subtitle": "Tracking",
+        "icon": "d6a0b1dc93b5.png"
+      },
+      {
+        "title": "Billing",
+        "subtitle": "Reports",
+        "icon": "f8075d8545ad.png"
+      }
+    ]
+  },
+  "/services/ecommerce-automation/workflow-automation": {
+    "categoryLabel": "E-commerce Automation",
+    "crumbLabel": "Workflow Automation",
+    "title": "Workflow",
+    "accent": "Automation",
+    "titleSize": 49,
+    "description": [
+      "Automate repetitive tasks and connect business",
+      "processes through configurable rules, approval steps",
+      "and coordinated system integrations."
+    ],
+    "art": "ecommerce-automation/workflow-automation.png",
+    "width": 512,
+    "height": 301,
+    "benefits": [
+      {
+        "title": "Process",
+        "subtitle": "Automation",
+        "icon": "0c0db351543c.png"
+      },
+      {
+        "title": "Approval",
+        "subtitle": "Workflows",
+        "icon": "0f3e11ff686a.png"
+      },
+      {
+        "title": "Task",
+        "subtitle": "Scheduling",
+        "icon": "c33cd6dac2e9.png"
+      },
+      {
+        "title": "System",
+        "subtitle": "Integration",
+        "icon": "5d55b025c3c4.png"
+      }
+    ]
+  },
+  "/services/seo-digital-marketing/search-engine-optimization": {
+    "categoryLabel": "SEO & Digital Marketing",
+    "crumbLabel": "Search Engine Optimization",
+    "title": "Search Engine",
+    "accent": "Optimization",
+    "titleSize": 49,
+    "description": [
+      "Improve search visibility with keyword research,",
+      "website optimization and a structured SEO strategy",
+      "aligned with relevant user intent."
+    ],
+    "art": "seo-digital-marketing/search-engine-optimization.png",
+    "width": 627,
+    "height": 435,
+    "benefits": [
+      {
+        "title": "Keyword",
+        "subtitle": "Research",
+        "icon": "5fd3b66f3e37.png"
+      },
+      {
+        "title": "Website",
+        "subtitle": "Optimization",
+        "icon": "ed5cb91d80df.png"
+      },
+      {
+        "title": "Search",
+        "subtitle": "Performance",
+        "icon": "b822a2f0796b.png"
+      },
+      {
+        "title": "SEO",
+        "subtitle": "Audits",
+        "icon": "0f3e11ff686a.png"
+      }
+    ]
+  },
+  "/services/seo-digital-marketing/technical-seo": {
+    "categoryLabel": "SEO & Digital Marketing",
+    "crumbLabel": "Technical SEO",
+    "title": "Technical",
+    "accent": "SEO",
+    "titleSize": 49,
+    "description": [
+      "Strengthen the technical foundations of your website",
+      "with crawlability, indexing, site architecture and",
+      "performance improvements."
+    ],
+    "art": "seo-digital-marketing/technical-seo.png",
+    "width": 627,
+    "height": 435,
+    "benefits": [
+      {
+        "title": "Technical",
+        "subtitle": "Audits",
+        "icon": "432ec5b05c92.png"
+      },
+      {
+        "title": "Crawlability",
+        "subtitle": "& Indexing",
+        "icon": "c01a0fa55be4.png"
+      },
+      {
+        "title": "Site",
+        "subtitle": "Architecture",
+        "icon": "2871b5ddae39.png"
+      },
+      {
+        "title": "Performance",
+        "subtitle": "Review",
+        "icon": "35fce454519a.png"
+      }
+    ]
+  },
+  "/services/seo-digital-marketing/on-page-seo": {
+    "categoryLabel": "SEO & Digital Marketing",
+    "crumbLabel": "On-Page SEO",
+    "title": "On-Page",
+    "accent": "SEO",
+    "titleSize": 49,
+    "description": [
+      "Optimize individual web pages with clear structure,",
+      "relevant metadata, internal links and user-focused",
+      "content improvements."
+    ],
+    "art": "seo-digital-marketing/on-page-seo.png",
+    "width": 627,
+    "height": 396,
+    "benefits": [
+      {
+        "title": "Page",
+        "subtitle": "Structure",
+        "icon": "2871b5ddae39.png"
+      },
+      {
+        "title": "Keyword",
+        "subtitle": "Alignment",
+        "icon": "7aebe98839d1.png"
+      },
+      {
+        "title": "Metadata",
+        "subtitle": "Optimization",
+        "icon": "432ec5b05c92.png"
+      },
+      {
+        "title": "Internal",
+        "subtitle": "Linking",
+        "icon": "c01a0fa55be4.png"
+      }
+    ]
+  },
+  "/services/seo-digital-marketing/off-page-seo": {
+    "categoryLabel": "SEO & Digital Marketing",
+    "crumbLabel": "Off-Page SEO",
+    "title": "Off-Page",
+    "accent": "SEO",
+    "titleSize": 49,
+    "description": [
+      "Build a sustainable off-page strategy through relevant",
+      "link opportunities, brand visibility and thoughtful",
+      "outreach practices."
+    ],
+    "art": "seo-digital-marketing/off-page-seo.png",
+    "width": 627,
+    "height": 396,
+    "benefits": [
+      {
+        "title": "Link",
+        "subtitle": "Opportunities",
+        "icon": "0c0db351543c.png"
+      },
+      {
+        "title": "Brand",
+        "subtitle": "Visibility",
+        "icon": "40ac3126c75d.png"
+      },
+      {
+        "title": "Outreach",
+        "subtitle": "Planning",
+        "icon": "cb08a2fff85a.png"
+      },
+      {
+        "title": "Authority",
+        "subtitle": "Monitoring",
+        "icon": "f8075d8545ad.png"
+      }
+    ]
+  },
+  "/services/seo-digital-marketing/local-seo": {
+    "categoryLabel": "SEO & Digital Marketing",
+    "crumbLabel": "Local SEO",
+    "title": "Local",
+    "accent": "SEO",
+    "titleSize": 49,
+    "description": [
+      "Improve discoverability for location-based searches",
+      "with business listing optimization, local content and",
+      "consistent business details."
+    ],
+    "art": "seo-digital-marketing/local-seo.png",
+    "width": 627,
+    "height": 423,
+    "benefits": [
+      {
+        "title": "Local Search",
+        "subtitle": "Visibility",
+        "icon": "54562e53ff66.png"
+      },
+      {
+        "title": "Business",
+        "subtitle": "Listings",
+        "icon": "30e0cc5984ef.png"
+      },
+      {
+        "title": "Location",
+        "subtitle": "Consistency",
+        "icon": "cb08a2fff85a.png"
+      },
+      {
+        "title": "Local SEO",
+        "subtitle": "Reporting",
+        "icon": "f8075d8545ad.png"
+      }
+    ]
+  },
+  "/services/seo-digital-marketing/wordpress-seo": {
+    "categoryLabel": "SEO & Digital Marketing",
+    "crumbLabel": "WordPress SEO",
+    "title": "WordPress",
+    "accent": "SEO",
+    "titleSize": 49,
+    "description": [
+      "Optimize WordPress websites with structured",
+      "metadata, search-friendly content, technical checks",
+      "and practical SEO configuration."
+    ],
+    "art": "seo-digital-marketing/wordpress-seo.png",
+    "width": 627,
+    "height": 423,
+    "benefits": [
+      {
+        "title": "WordPress",
+        "subtitle": "SEO Setup",
+        "icon": "432ec5b05c92.png"
+      },
+      {
+        "title": "Content",
+        "subtitle": "Optimization",
+        "icon": "ed5cb91d80df.png"
+      },
+      {
+        "title": "Technical",
+        "subtitle": "Checks",
+        "icon": "cb08a2fff85a.png"
+      },
+      {
+        "title": "Search",
+        "subtitle": "Visibility",
+        "icon": "39c6e3f581d6.png"
+      }
+    ]
+  },
+  "/services/seo-digital-marketing/rank-math-seo-optimization": {
+    "categoryLabel": "SEO & Digital Marketing",
+    "crumbLabel": "Rank Math SEO Optimization",
+    "title": "Rank Math SEO",
+    "accent": "Optimization",
+    "titleSize": 49,
+    "description": [
+      "Configure Rank Math for WordPress with metadata",
+      "settings, structured data, sitemap management and",
+      "practical page optimization."
+    ],
+    "art": "seo-digital-marketing/rank-math-seo-optimization.png",
+    "width": 627,
+    "height": 415,
+    "benefits": [
+      {
+        "title": "Rank Math",
+        "subtitle": "Configuration",
+        "icon": "00c02e4cf5dd.png"
+      },
+      {
+        "title": "Structured",
+        "subtitle": "Data",
+        "icon": "5d55b025c3c4.png"
+      },
+      {
+        "title": "XML",
+        "subtitle": "Sitemaps",
+        "icon": "0c0db351543c.png"
+      },
+      {
+        "title": "Metadata",
+        "subtitle": "Optimization",
+        "icon": "39c6e3f581d6.png"
+      }
+    ]
+  },
+  "/services/seo-digital-marketing/social-media-marketing": {
+    "categoryLabel": "SEO & Digital Marketing",
+    "crumbLabel": "Social Media Marketing",
+    "title": "Social Media",
+    "accent": "Marketing",
+    "titleSize": 49,
+    "description": [
+      "Build a consistent social media presence with",
+      "audience-focused content, campaign planning and",
+      "meaningful engagement measurement."
+    ],
+    "art": "seo-digital-marketing/social-media-marketing.png",
+    "width": 627,
+    "height": 415,
+    "benefits": [
+      {
+        "title": "Creative",
+        "subtitle": "Content",
+        "icon": "179fdee2b89a.png"
+      },
+      {
+        "title": "Campaign",
+        "subtitle": "Planning",
+        "icon": "0f3e11ff686a.png"
+      },
+      {
+        "title": "Audience",
+        "subtitle": "Engagement",
+        "icon": "0c0db351543c.png"
+      },
+      {
+        "title": "Social",
+        "subtitle": "Analytics",
+        "icon": "f8075d8545ad.png"
+      }
+    ]
+  },
+  "/services/seo-digital-marketing/google-ads-management": {
+    "categoryLabel": "SEO & Digital Marketing",
+    "crumbLabel": "Google Ads Management",
+    "title": "Google Ads",
+    "accent": "Management",
+    "titleSize": 49,
+    "description": [
+      "Plan and manage paid search campaigns with",
+      "relevant targeting, structured ad groups, conversion",
+      "tracking and performance review."
+    ],
+    "art": "seo-digital-marketing/google-ads-management.png",
+    "width": 627,
+    "height": 430,
+    "benefits": [
+      {
+        "title": "Keyword",
+        "subtitle": "Targeting",
+        "icon": "5fd3b66f3e37.png"
+      },
+      {
+        "title": "Campaign",
+        "subtitle": "Setup",
+        "icon": "0f3e11ff686a.png"
+      },
+      {
+        "title": "Conversion",
+        "subtitle": "Tracking",
+        "icon": "b822a2f0796b.png"
+      },
+      {
+        "title": "Campaign",
+        "subtitle": "Optimization",
+        "icon": "35fce454519a.png"
+      }
+    ]
+  },
+  "/services/seo-digital-marketing/digital-marketing-strategy": {
+    "categoryLabel": "SEO & Digital Marketing",
+    "crumbLabel": "Digital Marketing Strategy",
+    "title": "Digital Marketing",
+    "accent": "Strategy",
+    "titleSize": 49,
+    "description": [
+      "Develop a coordinated marketing strategy with",
+      "audience research, channel planning, clear campaign",
+      "objectives and measurable reporting."
+    ],
+    "art": "seo-digital-marketing/digital-marketing-strategy.png",
+    "width": 627,
+    "height": 430,
+    "benefits": [
+      {
+        "title": "Audience",
+        "subtitle": "Research",
+        "icon": "5fd3b66f3e37.png"
+      },
+      {
+        "title": "Channel",
+        "subtitle": "Planning",
+        "icon": "c01a0fa55be4.png"
+      },
+      {
+        "title": "Campaign",
+        "subtitle": "Roadmap",
+        "icon": "cb08a2fff85a.png"
+      },
+      {
+        "title": "Performance",
+        "subtitle": "Measurement",
+        "icon": "f8075d8545ad.png"
+      }
+    ]
+  },
+  "/services/seo-digital-marketing/website-performance-optimization": {
+    "categoryLabel": "SEO & Digital Marketing",
+    "crumbLabel": "Website Performance Optimization",
+    "title": "Website Performance",
+    "accent": "Optimization",
+    "titleSize": 49,
+    "description": [
+      "Improve website speed and responsiveness through",
+      "technical reviews, efficient assets, caching and",
+      "performance-focused optimization."
+    ],
+    "art": "seo-digital-marketing/website-performance-optimization.png",
+    "width": 627,
+    "height": 409,
+    "benefits": [
+      {
+        "title": "Page Speed",
+        "subtitle": "Review",
+        "icon": "eed7ffdec069.png"
+      },
+      {
+        "title": "Asset",
+        "subtitle": "Optimization",
+        "icon": "40ac3126c75d.png"
+      },
+      {
+        "title": "Caching",
+        "subtitle": "Strategy",
+        "icon": "2871b5ddae39.png"
+      },
+      {
+        "title": "Performance",
+        "subtitle": "Monitoring",
+        "icon": "f8075d8545ad.png"
+      }
+    ]
+  },
+  "/services/seo-digital-marketing/content-marketing": {
+    "categoryLabel": "SEO & Digital Marketing",
+    "crumbLabel": "Content Marketing",
+    "title": "Content",
+    "accent": "Marketing",
+    "titleSize": 49,
+    "description": [
+      "Create a purposeful content strategy with",
+      "audience-focused topics, editorial planning, useful",
+      "content and ongoing performance analysis."
+    ],
+    "art": "seo-digital-marketing/content-marketing.png",
+    "width": 627,
+    "height": 409,
+    "benefits": [
+      {
+        "title": "Topic",
+        "subtitle": "Research",
+        "icon": "5fd3b66f3e37.png"
+      },
+      {
+        "title": "Editorial",
+        "subtitle": "Planning",
+        "icon": "0f3e11ff686a.png"
+      },
+      {
+        "title": "Content",
+        "subtitle": "Creation",
+        "icon": "179fdee2b89a.png"
+      },
+      {
+        "title": "Content",
+        "subtitle": "Performance",
+        "icon": "f8075d8545ad.png"
+      }
+    ]
+  },
+  "/services/software-enterprise/custom-software-development": {
+    "categoryLabel": "Software & Enterprise",
+    "crumbLabel": "Custom Software Development",
+    "title": "Custom Software",
+    "accent": "Development",
+    "titleSize": 49,
+    "description": [
+      "Build tailored software solutions that address your",
+      "business workflows with maintainable architecture,",
+      "intuitive interfaces and integrations."
+    ],
+    "art": "software-enterprise/custom-software-development.png",
+    "width": 512,
+    "height": 307,
+    "benefits": [
+      {
+        "title": "Custom",
+        "subtitle": "Development",
+        "icon": "432ec5b05c92.png"
+      },
+      {
+        "title": "Scalable",
+        "subtitle": "Architecture",
+        "icon": "ed5cb91d80df.png"
+      },
+      {
+        "title": "System",
+        "subtitle": "Integration",
+        "icon": "0c0db351543c.png"
+      },
+      {
+        "title": "Quality",
+        "subtitle": "Assurance",
+        "icon": "0f3e11ff686a.png"
+      }
+    ]
+  },
+  "/services/software-enterprise/saas-application-development": {
+    "categoryLabel": "Software & Enterprise",
+    "crumbLabel": "SaaS Application Development",
+    "title": "SaaS Application",
+    "accent": "Development",
+    "titleSize": 49,
+    "description": [
+      "Create cloud-ready SaaS applications with structured",
+      "features, user management and scalable architecture",
+      "for evolving business needs."
+    ],
+    "art": "software-enterprise/saas-application-development.png",
+    "width": 512,
+    "height": 307,
+    "benefits": [
+      {
+        "title": "Cloud-Ready",
+        "subtitle": "Architecture",
+        "icon": "39847e0a81eb.png"
+      },
+      {
+        "title": "User & Data",
+        "subtitle": "Management",
+        "icon": "f0fb45626bde.png"
+      },
+      {
+        "title": "Modular",
+        "subtitle": "Features",
+        "icon": "2871b5ddae39.png"
+      },
+      {
+        "title": "Access",
+        "subtitle": "Controls",
+        "icon": "0d64edd95371.png"
+      }
+    ]
+  },
+  "/services/software-enterprise/subscription-based-platforms": {
+    "categoryLabel": "Software & Enterprise",
+    "crumbLabel": "Subscription-Based Platforms",
+    "title": "Subscription-Based",
+    "accent": "Platforms",
+    "titleSize": 49,
+    "description": [
+      "Develop subscription platforms with configurable",
+      "plans, membership access, recurring billing",
+      "integrations and clear account management."
+    ],
+    "art": "software-enterprise/subscription-based-platforms.png",
+    "width": 512,
+    "height": 309,
+    "benefits": [
+      {
+        "title": "Subscription",
+        "subtitle": "Plans",
+        "icon": "2871b5ddae39.png"
+      },
+      {
+        "title": "Membership",
+        "subtitle": "Access",
+        "icon": "0d64edd95371.png"
+      },
+      {
+        "title": "Recurring",
+        "subtitle": "Billing",
+        "icon": "c33cd6dac2e9.png"
+      },
+      {
+        "title": "Account",
+        "subtitle": "Management",
+        "icon": "0f3e11ff686a.png"
+      }
+    ]
+  },
+  "/services/software-enterprise/learning-management-systems-lms": {
+    "categoryLabel": "Software & Enterprise",
+    "crumbLabel": "Learning Management Systems (LMS)",
+    "title": "Learning Management",
+    "accent": "Systems (LMS)",
+    "titleSize": 48,
+    "description": [
+      "Deliver structured digital learning through course",
+      "management, interactive lessons, assessments and",
+      "learner progress tracking."
+    ],
+    "art": "software-enterprise/learning-management-systems-lms.png",
+    "width": 512,
+    "height": 309,
+    "benefits": [
+      {
+        "title": "Course",
+        "subtitle": "Delivery",
+        "icon": "f29b0fb23808.png"
+      },
+      {
+        "title": "Content",
+        "subtitle": "Management",
+        "icon": "ed5cb91d80df.png"
+      },
+      {
+        "title": "Assessments",
+        "subtitle": "",
+        "icon": "cb08a2fff85a.png"
+      },
+      {
+        "title": "Learner",
+        "subtitle": "Progress",
+        "icon": "f8075d8545ad.png"
+      }
+    ]
+  },
+  "/services/software-enterprise/admin-dashboard-development": {
+    "categoryLabel": "Software & Enterprise",
+    "crumbLabel": "Admin Dashboard Development",
+    "title": "Admin Dashboard",
+    "accent": "Development",
+    "titleSize": 49,
+    "description": [
+      "Build functional admin dashboards with integrated",
+      "data, reporting tools, management workflows and",
+      "role-based access controls."
+    ],
+    "art": "software-enterprise/admin-dashboard-development.png",
+    "width": 512,
+    "height": 309,
+    "benefits": [
+      {
+        "title": "Data &",
+        "subtitle": "Reports",
+        "icon": "b822a2f0796b.png"
+      },
+      {
+        "title": "Management",
+        "subtitle": "Workflows",
+        "icon": "0f3e11ff686a.png"
+      },
+      {
+        "title": "Role-Based",
+        "subtitle": "Access",
+        "icon": "d6a0b1dc93b5.png"
+      },
+      {
+        "title": "API",
+        "subtitle": "Integration",
+        "icon": "5d55b025c3c4.png"
+      }
+    ]
+  },
+  "/services/software-enterprise/multi-vendor-platforms": {
+    "categoryLabel": "Software & Enterprise",
+    "crumbLabel": "Multi-Vendor Platforms",
+    "title": "Multi-Vendor",
+    "accent": "Platforms",
+    "titleSize": 49,
+    "description": [
+      "Create multi-vendor marketplace platforms with seller",
+      "onboarding, product catalogs, order workflows and",
+      "coordinated administration tools."
+    ],
+    "art": "software-enterprise/multi-vendor-platforms.png",
+    "width": 512,
+    "height": 309,
+    "benefits": [
+      {
+        "title": "Marketplace",
+        "subtitle": "Storefront",
+        "icon": "71c5bf21648f.png"
+      },
+      {
+        "title": "Vendor",
+        "subtitle": "Management",
+        "icon": "f0fb45626bde.png"
+      },
+      {
+        "title": "Order",
+        "subtitle": "Workflows",
+        "icon": "cb08a2fff85a.png"
+      },
+      {
+        "title": "Access",
+        "subtitle": "Controls",
+        "icon": "0d64edd95371.png"
+      }
+    ]
+  },
+  "/services/software-enterprise/business-management-software": {
+    "categoryLabel": "Software & Enterprise",
+    "crumbLabel": "Business Management Software",
+    "title": "Business Management",
+    "accent": "Software",
+    "titleSize": 48,
+    "description": [
+      "Simplify day-to-day business operations with",
+      "connected workflows, centralized information and",
+      "configurable management and reporting tools."
+    ],
+    "art": "software-enterprise/business-management-software.png",
+    "width": 512,
+    "height": 304,
+    "benefits": [
+      {
+        "title": "Operational",
+        "subtitle": "Workflows",
+        "icon": "00c02e4cf5dd.png"
+      },
+      {
+        "title": "Centralized",
+        "subtitle": "Data",
+        "icon": "f0fb45626bde.png"
+      },
+      {
+        "title": "Business",
+        "subtitle": "Reporting",
+        "icon": "b822a2f0796b.png"
+      },
+      {
+        "title": "System",
+        "subtitle": "Integration",
+        "icon": "c01a0fa55be4.png"
+      }
+    ]
+  },
+  "/services/software-enterprise/custom-api-development": {
+    "categoryLabel": "Software & Enterprise",
+    "crumbLabel": "Custom API Development",
+    "title": "Custom API",
+    "accent": "Development",
+    "titleSize": 49,
+    "description": [
+      "Build structured APIs that connect applications and",
+      "services with predictable endpoints, access controls",
+      "and maintainable documentation."
+    ],
+    "art": "software-enterprise/custom-api-development.png",
+    "width": 512,
+    "height": 304,
+    "benefits": [
+      {
+        "title": "API",
+        "subtitle": "Development",
+        "icon": "432ec5b05c92.png"
+      },
+      {
+        "title": "Service",
+        "subtitle": "Connectivity",
+        "icon": "c01a0fa55be4.png"
+      },
+      {
+        "title": "Secure",
+        "subtitle": "Access",
+        "icon": "d6a0b1dc93b5.png"
+      },
+      {
+        "title": "API",
+        "subtitle": "Documentation",
+        "icon": "0f3e11ff686a.png"
+      }
+    ]
+  },
+  "/services/software-enterprise/third-party-integrations": {
+    "categoryLabel": "Software & Enterprise",
+    "crumbLabel": "Third-Party Integrations",
+    "title": "Third-Party",
+    "accent": "Integrations",
+    "titleSize": 49,
+    "description": [
+      "Connect your software with external tools and",
+      "services through structured API integrations, data",
+      "synchronization and reliable workflows."
+    ],
+    "art": "software-enterprise/third-party-integrations.png",
+    "width": 512,
+    "height": 307,
+    "benefits": [
+      {
+        "title": "Service",
+        "subtitle": "Connections",
+        "icon": "0c0db351543c.png"
+      },
+      {
+        "title": "API",
+        "subtitle": "Integration",
+        "icon": "5d55b025c3c4.png"
+      },
+      {
+        "title": "Data",
+        "subtitle": "Synchronization",
+        "icon": "f7dfe265cb90.png"
+      },
+      {
+        "title": "Integration",
+        "subtitle": "Testing",
+        "icon": "0f3e11ff686a.png"
+      }
+    ]
+  },
+  "/services/software-enterprise/enterprise-application-development": {
+    "categoryLabel": "Software & Enterprise",
+    "crumbLabel": "Enterprise Application Development",
+    "title": "Enterprise Application",
+    "accent": "Development",
+    "titleSize": 49,
+    "description": [
+      "Engineer enterprise applications that support complex",
+      "business processes, modular architecture, integrated",
+      "systems and access management."
+    ],
+    "art": "software-enterprise/enterprise-application-development.png",
+    "width": 512,
+    "height": 307,
+    "benefits": [
+      {
+        "title": "Enterprise",
+        "subtitle": "Architecture",
+        "icon": "2871b5ddae39.png"
+      },
+      {
+        "title": "System",
+        "subtitle": "Integration",
+        "icon": "c01a0fa55be4.png"
+      },
+      {
+        "title": "Access & Data",
+        "subtitle": "Controls",
+        "icon": "d6a0b1dc93b5.png"
+      },
+      {
+        "title": "Operational",
+        "subtitle": "Reporting",
+        "icon": "f8075d8545ad.png"
+      }
+    ]
+  },
+  "/services/ui-ux-design/website-ui-ux-design": {
+    "categoryLabel": "UI/UX Design",
+    "crumbLabel": "Website UI/UX Design",
+    "title": "Website UI/UX",
+    "accent": "Design",
+    "titleSize": 49,
+    "description": [
+      "Create intuitive, visually polished websites with clear",
+      "navigation, accessible interfaces and responsive",
+      "layouts tailored to your audience."
+    ],
+    "art": "ui-ux-design/website-ui-ux-design.png",
+    "width": 512,
+    "height": 420,
+    "benefits": [
+      {
+        "title": "User-Centered",
+        "subtitle": "Design",
+        "icon": "179fdee2b89a.png"
+      },
+      {
+        "title": "Responsive",
+        "subtitle": "Layouts",
+        "icon": "99c01f3ad701.png"
+      },
+      {
+        "title": "Design",
+        "subtitle": "System",
+        "icon": "2871b5ddae39.png"
+      },
+      {
+        "title": "Usability",
+        "subtitle": "Testing",
+        "icon": "0f3e11ff686a.png"
+      }
+    ]
+  },
+  "/services/ui-ux-design/mobile-app-ui-ux-design": {
+    "categoryLabel": "UI/UX Design",
+    "crumbLabel": "Mobile App UI/UX Design",
+    "title": "Mobile App UI/UX",
+    "accent": "Design",
+    "titleSize": 49,
+    "description": [
+      "Design thoughtful mobile experiences with intuitive",
+      "interactions, platform-aware layouts and consistent",
+      "visual systems."
+    ],
+    "art": "ui-ux-design/mobile-app-ui-ux-design.png",
+    "width": 512,
+    "height": 420,
+    "benefits": [
+      {
+        "title": "Mobile-First",
+        "subtitle": "Interfaces",
+        "icon": "50a712c95b01.png"
+      },
+      {
+        "title": "Intuitive",
+        "subtitle": "Interactions",
+        "icon": "40ac3126c75d.png"
+      },
+      {
+        "title": "Reusable",
+        "subtitle": "Components",
+        "icon": "2871b5ddae39.png"
+      },
+      {
+        "title": "Usability",
+        "subtitle": "Testing",
+        "icon": "0f3e11ff686a.png"
+      }
+    ]
+  },
+  "/services/ui-ux-design/dashboard-design": {
+    "categoryLabel": "UI/UX Design",
+    "crumbLabel": "Dashboard Design",
+    "title": "Dashboard",
+    "accent": "Design",
+    "titleSize": 49,
+    "description": [
+      "Turn complex metrics into clear, actionable",
+      "dashboards with strong visual hierarchy, purposeful",
+      "charts and intuitive data interactions."
+    ],
+    "art": "ui-ux-design/dashboard-design.png",
+    "width": 512,
+    "height": 389,
+    "benefits": [
+      {
+        "title": "Data",
+        "subtitle": "Visualization",
+        "icon": "b822a2f0796b.png"
+      },
+      {
+        "title": "Reusable",
+        "subtitle": "Widgets",
+        "icon": "ed5cb91d80df.png"
+      },
+      {
+        "title": "Clear Visual",
+        "subtitle": "Hierarchy",
+        "icon": "179fdee2b89a.png"
+      },
+      {
+        "title": "Accessible",
+        "subtitle": "Interfaces",
+        "icon": "0f3e11ff686a.png"
+      }
+    ]
+  },
+  "/services/ui-ux-design/admin-panel-design": {
+    "categoryLabel": "UI/UX Design",
+    "crumbLabel": "Admin Panel Design",
+    "title": "Admin Panel",
+    "accent": "Design",
+    "titleSize": 49,
+    "description": [
+      "Design efficient admin interfaces with clear",
+      "navigation, readable tables, accessible forms and",
+      "intuitive management workflows."
+    ],
+    "art": "ui-ux-design/admin-panel-design.png",
+    "width": 512,
+    "height": 389,
+    "benefits": [
+      {
+        "title": "Structured",
+        "subtitle": "Layouts",
+        "icon": "2871b5ddae39.png"
+      },
+      {
+        "title": "Management",
+        "subtitle": "Workflows",
+        "icon": "0f3e11ff686a.png"
+      },
+      {
+        "title": "Role-Based",
+        "subtitle": "Interfaces",
+        "icon": "d6a0b1dc93b5.png"
+      },
+      {
+        "title": "Responsive",
+        "subtitle": "Design",
+        "icon": "99c01f3ad701.png"
+      }
+    ]
+  },
+  "/services/ui-ux-design/wireframing-and-prototyping": {
+    "categoryLabel": "UI/UX Design",
+    "crumbLabel": "Wireframing & Prototyping",
+    "title": "Wireframing &",
+    "accent": "Prototyping",
+    "titleSize": 49,
+    "description": [
+      "Explore ideas early with structured wireframes, user",
+      "flows and interactive prototypes that clarify the",
+      "experience before development."
+    ],
+    "art": "ui-ux-design/wireframing-and-prototyping.png",
+    "width": 512,
+    "height": 366,
+    "benefits": [
+      {
+        "title": "Wireframes",
+        "subtitle": "& User Flows",
+        "icon": "2871b5ddae39.png"
+      },
+      {
+        "title": "Interaction",
+        "subtitle": "Mapping",
+        "icon": "c01a0fa55be4.png"
+      },
+      {
+        "title": "Interactive",
+        "subtitle": "Prototypes",
+        "icon": "f29b0fb23808.png"
+      },
+      {
+        "title": "Design",
+        "subtitle": "Validation",
+        "icon": "0f3e11ff686a.png"
+      }
+    ]
+  },
+  "/services/ui-ux-design/figma-design": {
+    "categoryLabel": "UI/UX Design",
+    "crumbLabel": "Figma Design",
+    "title": "Figma",
+    "accent": "Design",
+    "titleSize": 49,
+    "description": [
+      "Create collaborative Figma designs with consistent",
+      "components, reusable design systems and clear",
+      "developer handoff specifications."
+    ],
+    "art": "ui-ux-design/figma-design.png",
+    "width": 512,
+    "height": 366,
+    "benefits": [
+      {
+        "title": "Visual",
+        "subtitle": "Design",
+        "icon": "179fdee2b89a.png"
+      },
+      {
+        "title": "Components &",
+        "subtitle": "Styles",
+        "icon": "ed5cb91d80df.png"
+      },
+      {
+        "title": "Collaborative",
+        "subtitle": "Workflows",
+        "icon": "0c0db351543c.png"
+      },
+      {
+        "title": "Developer",
+        "subtitle": "Handoff",
+        "icon": "5d55b025c3c4.png"
+      }
+    ]
+  },
+  "/services/ui-ux-design/brand-identity": {
+    "categoryLabel": "UI/UX Design",
+    "crumbLabel": "Brand Identity",
+    "title": "Brand",
+    "accent": "Identity",
+    "titleSize": 49,
+    "description": [
+      "Build a cohesive brand identity with distinctive visual",
+      "direction, logo concepts, color palettes and",
+      "typography across digital touchpoints."
+    ],
+    "art": "ui-ux-design/brand-identity.png",
+    "width": 512,
+    "height": 361,
+    "benefits": [
+      {
+        "title": "Logo & Visual",
+        "subtitle": "Identity",
+        "icon": "179fdee2b89a.png"
+      },
+      {
+        "title": "Brand",
+        "subtitle": "Guidelines",
+        "icon": "ed5cb91d80df.png"
+      },
+      {
+        "title": "Consistent",
+        "subtitle": "Typography",
+        "icon": "cb08a2fff85a.png"
+      },
+      {
+        "title": "Digital Brand",
+        "subtitle": "Assets",
+        "icon": "99c01f3ad701.png"
+      }
+    ]
+  },
+  "/services/ui-ux-design/graphic-design": {
+    "categoryLabel": "UI/UX Design",
+    "crumbLabel": "Graphic Design",
+    "title": "Graphic",
+    "accent": "Design",
+    "titleSize": 49,
+    "description": [
+      "Create purposeful visual assets for digital campaigns,",
+      "websites and brand communications with a consistent",
+      "and memorable design language."
+    ],
+    "art": "ui-ux-design/graphic-design.png",
+    "width": 512,
+    "height": 361,
+    "benefits": [
+      {
+        "title": "Creative",
+        "subtitle": "Visuals",
+        "icon": "179fdee2b89a.png"
+      },
+      {
+        "title": "Brand",
+        "subtitle": "Assets",
+        "icon": "ed5cb91d80df.png"
+      },
+      {
+        "title": "Digital",
+        "subtitle": "Graphics",
+        "icon": "50a712c95b01.png"
+      },
+      {
+        "title": "Consistent",
+        "subtitle": "Design",
+        "icon": "0f3e11ff686a.png"
+      }
+    ]
+  }
+}

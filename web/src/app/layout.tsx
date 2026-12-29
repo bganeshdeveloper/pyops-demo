@@ -5,6 +5,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Floating from "@/components/Floating";
+import ScrollAnimations from "@/components/ScrollAnimations";
 import { JsonLd } from "@/components/ui";
 import { site } from "@/lib/site";
 import { getServices } from "@/lib/content";
@@ -21,6 +22,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           ...(site.email && { email: site.email }), ...(site.phone && { telephone: site.phone }), ...(site.socials.length && { sameAs: site.socials.map(([, u]) => u) }) }} />
         <Header cats={cats} />
         <main id="main">{children}</main>
+        <ScrollAnimations />
         <Footer />
         <Floating />
       </body>

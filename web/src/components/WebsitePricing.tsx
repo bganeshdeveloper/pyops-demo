@@ -81,7 +81,7 @@ export default function WebsitePricing() {
         <div className="website-pricing-grid">
           {packages.map(plan => (
             <article key={plan.id} className="website-pricing-card" data-plan={plan.id} aria-labelledby={`website-price-${plan.id}`}>
-              {plan.id === "dynamic" && <span className="website-pricing-badge">CMS Included</span>}
+              {plan.id === "dynamic" && <><span className="website-pricing-shine" aria-hidden="true"/><span className="website-pricing-badge">CMS Included</span></>}
               <div className="website-pricing-intro">
                 <div className="website-pricing-copy">
                   <div className="website-pricing-card-heading">

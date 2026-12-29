@@ -2,6 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ServiceCards, { categoryServiceCards } from "@/components/ServiceCards";
 import ServiceDetailSections from "@/components/ServiceDetailSections";
+import ServiceEngagement from "@/components/ServiceEngagement";
+import WebsiteSubServiceHero, { hasDesignedSubServiceHero } from "@/components/WebsiteSubServiceHero";
+import ReferenceSubServiceHero, { getReferenceSubServiceHero } from "@/components/ReferenceSubServiceHero";
 import { Cta, JsonLd, PageHero } from "@/components/ui";
 import { getServices } from "@/lib/content";
 import { meta } from "@/lib/seo";
@@ -22,19 +25,19 @@ export default async function Page(p: P) {
   const f = await find(p);
   if (!f) notFound();
   const { c, s, path } = f;
+  const referenceHero = getReferenceSubServiceHero(path);
   return (
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", name: s.name, description: s.summary, url: site.url + path, serviceType: c.name, provider: { "@type": "Organization", name: site.name, url: site.url } }} />
-      <PageHero title={s.name} intro={s.summary} crumbs={[["Services", "/services"], [c.name, `/services/${c.slug}`], [s.name, path]]}>
+      {referenceHero ? <ReferenceSubServiceHero category={c} service={s} path={path} design={referenceHero}/> : hasDesignedSubServiceHero(c.slug,s.slug) ? <WebsiteSubServiceHero category={c} service={s} path={path}/> : <PageHero title={s.name} intro={s.summary} crumbs={[["Services", "/services"], [c.name, `/services/${c.slug}`], [s.name, path]]}>
         <Link href={`/quote?service=${encodeURIComponent(s.name)}`} className="btn-primary">Enquire about this service</Link>
-      </PageHero>
-      <div className="wrap section">
+      </PageHero>}
+      {s.body && <div className="wrap section">
         <div className="max-w-4xl">
-          {s.body && <div className="whitespace-pre-line leading-relaxed text-muted">{s.body}</div>}
-          <h2 className="mt-8 text-2xl font-semibold first:mt-0">What a typical engagement includes</h2>
-          <ul className="mt-4 list-disc space-y-2 pl-5 text-muted">{c.deliverables.map((d) => <li key={d}>{d}</li>)}</ul>
+          <div className="whitespace-pre-line leading-relaxed text-muted">{s.body}</div>
         </div>
-      </div>
+      </div>}
+      <ServiceEngagement category={c}/>
       <ServiceCards category={c} related cards={categoryServiceCards(c,c.services.filter(x=>x.slug!==s.slug).slice(0,6))}/>
       <ServiceDetailSections category={c} service={s.name}/>
       <Cta />

@@ -58,7 +58,7 @@ export default function ServiceCards({
             <Link key={`${item.href}-${item.title}`} data-tone={item.tone ?? tones[index % tones.length]} className="wd-service-card" href={item.href}>
               <span className="wd-service-icon" aria-hidden="true">{item.icon}</span>
               <div className="wd-service-copy"><h3>{item.title}</h3><p>{item.description}</p></div>
-              <span className="wd-service-arrow" aria-hidden="true">→</span>
+              <span className="wd-service-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
             </Link>
           ))}
         </div>

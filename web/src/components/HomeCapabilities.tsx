@@ -18,7 +18,7 @@ export default function HomeCapabilities({cats}:{cats:Category[]}) {
                 <div className="ps-card-top"><span className="ps-icon" aria-hidden="true">{c.slug === "wordpress-development" ? <TechnologyLogo name="WordPress"/> : <Icon name={c.icon}/>}</span><span className="ps-index" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span></div>
                 <h3>{c.name}</h3><p>{c.intro}</p>
                 {c.stack?.length > 0 && <ul className="ps-stack" aria-label="Technologies">{c.stack.slice(0,3).map(t => <li key={t}><TechnologyLogo name={t}/>{t}</li>)}</ul>}
-                <span className="ps-card-cta">Explore Service <span className="ps-arrow" aria-hidden="true">→</span></span>
+                <span className="ps-card-cta">Explore Service <span className="ps-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" focusable="false"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></span>
               </Link>
             </article>)}
           </div>

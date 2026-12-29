@@ -20,7 +20,7 @@ export default function ServiceExplorer({ cats }: { cats: Category[] }) {
         <p className="mt-3 max-w-xl text-muted">{c.intro}</p>
         <ul className="mt-7 grid gap-x-8 sm:grid-cols-2">
           {c.services.map((s) => (
-            <li key={s.slug} className="border-t border-line"><Link href={`/services/${c.slug}/${s.slug}`} className="block py-3 text-sm font-medium hover:text-cobalt">{s.name}</Link></li>
+            <li data-motion-card key={s.slug} className="border-t border-line"><Link href={`/services/${c.slug}/${s.slug}`} className="block py-3 text-sm font-medium hover:text-cobalt">{s.name}</Link></li>
           ))}
         </ul>
         <Link href={`/services/${c.slug}`} className="btn-primary mt-8">Explore {c.name}</Link>
