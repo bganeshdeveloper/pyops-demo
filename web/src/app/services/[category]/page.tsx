@@ -14,7 +14,7 @@ import MobileAppDevelopment from "@/components/MobileAppDevelopment";
 import BackendDevelopment from "@/components/BackendDevelopment";
 import ServiceCards from "@/components/ServiceCards";
 import ServiceDetailSections from "@/components/ServiceDetailSections";
-import { Cta, PageHero } from "@/components/ui";
+import { PageHero } from "@/components/ui";
 import { getServices } from "@/lib/content";
 import { meta } from "@/lib/seo";
 
@@ -38,15 +38,13 @@ export default async function Page(p: P) {
   if (c.slug === "mobile-app-development") return <MobileAppDevelopment category={c}/>;
   if (c.slug === "backend-development") return <BackendDevelopment category={c}/>;
   if (c.slug === "frontend-development") return <FrontendDevelopment category={c}/>;
-  if (c.slug === "website-development") return <><WebsiteDevelopment category={c}/><Cta/></>;
+  if (c.slug === "website-development") return <WebsiteDevelopment category={c}/>;
   return (
     <>
       <PageHero title={c.name} intro={c.intro} crumbs={[["Services", "/services"], [c.name, `/services/${c.slug}`]]}>
         <Link href={`/quote?service=${encodeURIComponent(c.name)}`} className="btn-primary">Enquire about {c.name}</Link>
       </PageHero>
-      <ServiceCards category={c}/>
-      <ServiceDetailSections category={c} service={c.name}/>
-      <Cta />
+      <ServiceDetailSections category={c} service={c.name} cards={<ServiceCards category={c}/>}/>
     </>
   );
 }

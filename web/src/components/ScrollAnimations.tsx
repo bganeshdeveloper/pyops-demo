@@ -1,193 +1,206 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
-// Explicit targets keep decorative artwork, form inputs and nested card content
-// out of the observer. The same controller covers all App Router pages.
+// Shared motion, driven by actual viewport visibility. Do not select whole
+// section wrappers containing multiple grids: that would make their cards
+// appear together instead of producing a stagger.
 const cards = [
-  ".card", ".ps-card", ".wd-service-card", ".fd-service-card",
-  ".pyops-stack-card", ".website-pricing-card", ".pw-benefit",
+  ".card:not(form)", ".ps-card", ".wd-service-card", ".fd-service-card", ".service-tile",
+  ".pyops-stack-card", ".website-pricing-card", ".pw-benefit", ".ps-consult",
   ".px-industry-grid > li", ".pyops-roadmap-list > li", ".pyops-process-list > li",
-  ".fd-process-grid > *", ".wdp-card", ".fd-tech-grid > li",
-  ".fd-tech-grid > a", ".bd-use-grid > *", ".bd-industry-grid > *",
-  ".fd-benefits > li", ".wd-benefits > li", ".wsh-benefits > li",
-  ".wts-row", ".suc-grid > li", ".wis-tab", ".wis-panel",
-  ".wct-card", ".bd-consult", ".pricing-included-panel", ".company-principles > article",
-  ".company-policy-grid > article", ".company-metrics > *",
-  ".company-support", ".ref-final-benefits > li", ".wlc-form-card", ".pc-result-card",
-  "[data-engagement-category] ul > li",
-  ".px-faq-list details", ".wfq-items details", ".bd-faq-list details",
-  "[data-motion-card]",
+  ".fd-process-grid > *", ".wdp-step", ".fd-tech-grid > li", ".fd-tech-grid > a",
+  ".bd-use-grid > *", ".bd-industry-grid > *", ".fd-benefits > li", ".wd-benefits > li",
+  ".wsh-benefits > li", ".wts-group", ".wts-tools > li", ".suc-grid > li",
+  ".wis-tab", ".wis-panel", ".wct-card", ".bd-consult", ".company-principles > article",
+  ".company-policy-grid > article", ".company-metrics > *", ".company-support",
+  ".ref-final-benefits > li", ".pc-result-card", ".techpage-tool-grid > li",
+  ".pyops-stack-card > ul > li", "[data-engagement-category] ul > li", "[data-motion-card]",
 ].join(", ");
-
+const split = [
+  ".pyops-hero-copy", ".ph-illustration", ".fd-hero-grid > *", ".fd-overview-grid > *",
+  ".wd-hero-copy", ".wd-art", ".wsh-copy", ".wsh-art", ".techpage-hero-copy", ".techpage-hero-art",
+  ".pw-intro", ".px-faq-intro", ".bd-faq-copy", ".px-consult-copy", ".wlc-copy",
+  ".enterprise-hero .engineering-visual", ".rp-hero-copy", ".rp-hero-art",
+].join(", ");
+const zoom = ".ref-final-inner, .techpage-cta, section > .glow";
 const headings = [
-  ".pyops-hero-copy", ".ph-illustration", ".fd-hero-copy", ".fd-hero-art",
-  ".wd-hero-copy", ".wd-art", ".wsh-copy", ".wsh-art",
-  ".techpage-hero-copy", ".techpage-hero-art",
-  ".fd-overview-copy", ".fd-overview-art", ".company-art",
-  ".ps-heading", ".pt-heading", ".fd-heading", ".wd-services-heading",
-  ".website-pricing-heading", ".pyops-roadmap-intro", ".pw-intro", ".pyops-new-heading",
-  ".px-faq-intro", ".wfq-header", ".bd-faq-copy", ".px-consult-copy",
-  ".wce-heading", ".wlc-copy", ".wis-heading", ".wdp-heading", ".wts-heading",
-  ".suc-heading", ".ref-final-inner", ".techpage-cta", ".techpage-cta-copy", ".techpage-cta-art",
-  ".pyops-process-label", ".pyops-process-result",
-  "[data-section]", "[data-motion-section]",
-  "section.glow > .wrap", "section > .glow", "main h1",
+  ".ps-heading", ".pt-heading", ".fd-heading", ".wd-services-heading", ".website-pricing-heading",
+  ".pyops-roadmap-intro", ".pyops-new-heading", ".wfq-header", ".wce-heading", ".wis-heading",
+  ".wdp-heading", ".wts-heading", ".suc-heading", ".suc-header", ".pyops-process-label",
+  ".pyops-process-result", ".pricing-included-panel > h2", "section > header",
+  "[data-section]", "[data-motion-section]", "[data-engagement-category] h2",
+  ".company-art", ".wlc-form-card", ".rp-collection-top", ".rp-policy-section", "main h1", "main section h2",
 ].join(", ");
-
-const selector = `${cards}, ${headings}`;
-const splitBlocks = [
-  ".pyops-hero-copy", ".ph-illustration", ".fd-hero-copy", ".fd-hero-art",
-  ".wd-hero-copy", ".wd-art", ".wsh-copy", ".wsh-art",
-  ".techpage-hero-copy", ".techpage-hero-art",
-  ".fd-overview-copy", ".fd-overview-art", ".company-art",
-  ".pw-intro", ".px-faq-intro", ".px-consult-copy", ".wlc-copy",
-].join(", ");
-const zoomBlocks = ".ref-final-inner, .techpage-cta, section > .glow";
-const faqRows = ".px-faq-list details, .wfq-items details, .bd-faq-list details";
+const target = [cards, split, zoom, headings].join(", ");
+const sideRows = ".pw-benefit, .pyops-roadmap-list > li, .pyops-process-list > li";
+const faq = ".px-faq-list, .wfq-items, .bd-faq-list";
 
 export default function ScrollAnimations() {
   const pathname = usePathname();
+  const progress = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const main = document.getElementById("main");
     if (!main || !("IntersectionObserver" in window)) return;
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let enterObserver: IntersectionObserver | undefined;
-    let exitObserver: IntersectionObserver | undefined;
+    const html = document.documentElement;
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    // Optional explicit preview override for a user's browser/OS which has
+    // disabled animations. The default always follows the accessibility setting.
+    const requested = new URLSearchParams(window.location.search).get("motion");
+    let force = requested === "on";
+    try {
+      if (requested === "on") sessionStorage.setItem("pyops-motion-preview", "on");
+      if (requested === "off") sessionStorage.removeItem("pyops-motion-preview");
+      force = sessionStorage.getItem("pyops-motion-preview") === "on";
+    } catch { /* Private browser storage can be unavailable. */ }
+
+    let enter: IntersectionObserver | undefined;
+    let exit: IntersectionObserver | undefined;
     let mutations: MutationObserver | undefined;
     let frame = 0;
-    let registered = new Set<HTMLElement>();
+    let progressFrame = 0;
+    const registered = new Set<HTMLElement>();
 
-    const reveal = (element: HTMLElement) => {
-      if (element.dataset.pyopsMotion === "playing" || element.dataset.pyopsMotion === "shown") return;
-      element.dataset.pyopsMotion = element.contains(document.activeElement) ? "shown" : "playing";
-    };
-
-    function register() {
-      if (!enterObserver || !exitObserver || !main) return;
-      const positions = new Map<Element, number>();
-      // Remove detached cards from the observers (e.g. filtered service results).
-      for (const element of registered) {
-        if (!main.contains(element)) {
-          enterObserver.unobserve(element);
-          exitObserver.unobserve(element);
-          registered.delete(element);
-        }
-      }
-
-      for (const element of main.querySelectorAll<HTMLElement>(selector)) {
-        if (element.parentElement?.closest(selector)) continue;
-        const isCard = element.matches(cards);
-        const parent = element.parentElement;
-        if (isCard && parent) {
-          const index = positions.get(parent) ?? 0;
-          const columns = getComputedStyle(parent).gridTemplateColumns;
-          const count = columns && columns !== "none" ? columns.split(" ").length : 3;
-          const isFaq = element.matches(faqRows);
-          const isStep = element.matches(".wdp-card, .pyops-roadmap-list > li, .fd-process-grid > *");
-          // A short cascade within each actual row; FAQ rows only fade so
-          // their click targets remain stable while the answer opens.
-          const offset = isFaq ? (index % 5) * 80 : Math.min(index % Math.min(Math.max(count, 1), 5), 4) * (isStep ? 140 : 130);
-          element.style.setProperty("--pyops-reveal-delay", `${offset}ms`);
-          positions.set(parent, index + 1);
-          element.dataset.pyopsCard = "";
-        }
-        if (registered.has(element)) continue;
-        registered.add(element);
-        if (element.matches(faqRows)) {
-          element.dataset.pyopsDirection = "fade";
-        } else if (element.matches(zoomBlocks)) {
-          element.dataset.pyopsDirection = "zoom";
-        } else if (element.matches(splitBlocks)) {
-          const rect = element.getBoundingClientRect();
-          element.dataset.pyopsDirection = rect.left + rect.width / 2 < window.innerWidth / 2 ? "left" : "right";
-        } else {
-          element.dataset.pyopsDirection = "up";
-        }
-        // The CSS waiting state keeps normal layout geometry (no transforms).
-        // Content remains visible by default without this JS controller.
-        element.dataset.pyopsMotion = "waiting";
-        enterObserver.observe(element);
-        exitObserver.observe(element);
-      }
+    function progressUpdate() {
+      cancelAnimationFrame(progressFrame);
+      progressFrame = requestAnimationFrame(() => {
+        const range = html.scrollHeight - window.innerHeight;
+        const value = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
+        progress.current?.style.setProperty("--pyops-scroll-progress", String(value));
+      });
     }
 
-    const animationFinished = (event: AnimationEvent) => {
-      if (event.animationName !== "pyopsScrollRise") return;
-      const element = event.target;
-      if (element instanceof HTMLElement && element.dataset.pyopsMotion === "playing") {
-        element.dataset.pyopsMotion = "shown";
-      }
-    };
+    function reveal(el: HTMLElement) {
+      if (el.dataset.pyopsMotion !== "waiting") return;
+      el.dataset.pyopsMotion = el.contains(document.activeElement) ? "shown" : "playing";
+    }
 
-    const revealFocused = (event: FocusEvent) => {
-      if (event.target instanceof HTMLElement) {
-        const element = event.target.closest<HTMLElement>("[data-pyops-motion]");
-        if (element) element.dataset.pyopsMotion = "shown";
+    function register() {
+      if (!enter || !exit || !main) return;
+      for (const el of registered) {
+        if (!main.contains(el)) {
+          enter.unobserve(el);
+          exit.unobserve(el);
+          registered.delete(el);
+        }
       }
-    };
+
+      const positions = new Map<Element, number>();
+      for (const el of main.querySelectorAll<HTMLElement>(target)) {
+        // FAQ answers are deliberately never hidden by an animation.
+        if (el.closest(faq) || el.closest("form") && !el.matches(".wlc-form-card")) continue;
+        const isCard = el.matches(cards);
+        // Section/heading targets must not swallow a grid of independently
+        // animated cards. Nested content is revealed with the outer card.
+        if (el.parentElement?.closest(cards)) continue;
+        if (!isCard && el.parentElement?.closest(target)) continue;
+        if (!isCard && el.querySelector(cards) && !el.matches(zoom)) continue;
+        if (isCard && el.parentElement?.closest(zoom)) continue;
+
+        const parent = el.parentElement;
+        const isSideRow = el.matches(sideRows);
+        if (isCard && parent) {
+          const index = positions.get(parent) ?? 0;
+          const grid = getComputedStyle(parent).gridTemplateColumns;
+          const columns = grid && grid !== "none" ? grid.split(" ").length : 1;
+          // A visible cascade across each row; vertical lists also stagger.
+          const slot = columns > 1 ? index % Math.min(columns, 6) : index % 4;
+          el.style.setProperty("--pyops-reveal-delay", `${slot * 130}ms`);
+          positions.set(parent, index + 1);
+          el.dataset.pyopsCard = "";
+        }
+
+        if (registered.has(el)) continue;
+        registered.add(el);
+        if (el.matches(zoom)) {
+          el.dataset.pyopsDirection = "zoom";
+        } else if (isSideRow) {
+          el.dataset.pyopsDirection = "left";
+        } else if (el.matches(split)) {
+          const rect = el.getBoundingClientRect();
+          el.dataset.pyopsDirection = rect.left + rect.width / 2 < window.innerWidth / 2 ? "left" : "right";
+        } else {
+          el.dataset.pyopsDirection = "up";
+        }
+        el.dataset.pyopsMotion = "waiting";
+        enter.observe(el);
+        exit.observe(el);
+      }
+      progressUpdate();
+    }
 
     function stop() {
-      enterObserver?.disconnect();
-      exitObserver?.disconnect();
-      enterObserver = exitObserver = undefined;
+      enter?.disconnect();
+      exit?.disconnect();
+      enter = exit = undefined;
       mutations?.disconnect();
       cancelAnimationFrame(frame);
-      for (const element of registered) {
-        element.removeAttribute("data-pyops-motion");
-        element.removeAttribute("data-pyops-card");
-        element.removeAttribute("data-pyops-direction");
-        element.style.removeProperty("--pyops-reveal-delay");
+      for (const el of registered) {
+        delete el.dataset.pyopsMotion;
+        delete el.dataset.pyopsDirection;
+        delete el.dataset.pyopsCard;
+        el.style.removeProperty("--pyops-reveal-delay");
       }
       registered.clear();
     }
 
     function start() {
       stop();
-      if (preference.matches || !main) return;
-      // Start when the card actually enters the viewport, not before the user
-      // gets to it. Rearm only well outside the viewport to prevent flicker
-      // or replay from a hover transform, a shadow, or a small scroll.
-      enterObserver = new IntersectionObserver(entries => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) reveal(entry.target as HTMLElement);
-        }
-      }, { threshold: 0, rootMargin: "0px 0px -5% 0px" });
-      exitObserver = new IntersectionObserver(entries => {
+      html.dataset.pyopsMotionMode = force ? "full" : media.matches ? "reduced" : "full";
+      if (html.dataset.pyopsMotionMode === "reduced") return;
+      // Reveal when the content is visibly inside the screen, so the user
+      // actually watches it enter instead of the animation finishing early.
+      enter = new IntersectionObserver(entries => {
+        for (const entry of entries) if (entry.isIntersecting) reveal(entry.target as HTMLElement);
+      }, { threshold: 0, rootMargin: "0px 0px -12% 0px" });
+      exit = new IntersectionObserver(entries => {
         for (const entry of entries) {
           if (entry.isIntersecting) continue;
-          const element = entry.target as HTMLElement;
-          if (!element.contains(document.activeElement)) element.dataset.pyopsMotion = "waiting";
+          const el = entry.target as HTMLElement;
+          if (!el.contains(document.activeElement)) el.dataset.pyopsMotion = "waiting";
         }
-      }, { threshold: 0, rootMargin: "120px 0px 120px 0px" });
+      }, { threshold: 0, rootMargin: "32px 0px 32px 0px" });
       register();
       mutations = new MutationObserver(() => {
         cancelAnimationFrame(frame);
         frame = requestAnimationFrame(register);
       });
-      mutations.observe(main, { childList: true, subtree: true });
+      mutations.observe(main!, { childList: true, subtree: true });
     }
 
-    const openFaq = (event: Event) => {
-      if (!preference.matches && event.target instanceof HTMLDetailsElement && event.target.open && event.target.matches(faqRows)) {
-        event.target.dataset.pyopsMotion = "shown";
+    const ended = (event: AnimationEvent) => {
+      if (event.animationName !== "pyopsScrollRise") return;
+      const el = event.target;
+      if (el instanceof HTMLElement && el.dataset.pyopsMotion === "playing") el.dataset.pyopsMotion = "shown";
+    };
+    const focus = (event: FocusEvent) => {
+      if (!(event.target instanceof HTMLElement)) return;
+      let el = event.target.closest<HTMLElement>("[data-pyops-motion]");
+      while (el) {
+        el.dataset.pyopsMotion = "shown";
+        el = el.parentElement?.closest<HTMLElement>("[data-pyops-motion]") ?? null;
       }
     };
-    main.addEventListener("toggle", openFaq, true);
-    main.addEventListener("animationend", animationFinished);
-    main.addEventListener("focusin", revealFocused);
+
+    main.addEventListener("animationend", ended);
+    main.addEventListener("focusin", focus);
+    window.addEventListener("scroll", progressUpdate, { passive: true });
+    window.addEventListener("resize", progressUpdate, { passive: true });
+    media.addEventListener("change", start);
     start();
-    preference.addEventListener("change", start);
+    progressUpdate();
     return () => {
-      main.removeEventListener("toggle", openFaq, true);
-      main.removeEventListener("animationend", animationFinished);
-      main.removeEventListener("focusin", revealFocused);
-      preference.removeEventListener("change", start);
+      main.removeEventListener("animationend", ended);
+      main.removeEventListener("focusin", focus);
+      window.removeEventListener("scroll", progressUpdate);
+      window.removeEventListener("resize", progressUpdate);
+      media.removeEventListener("change", start);
+      cancelAnimationFrame(progressFrame);
       stop();
     };
   }, [pathname]);
 
-  return null;
+  return <div className="pyops-scroll-progress" ref={progress} aria-hidden="true"/>;
 }

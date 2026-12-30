@@ -1,15 +1,10 @@
 import Link from "next/link";
+import ServicePageContent from "./ServicePageContent";
 import { Icon } from "./Icon";
 import { TechnologyLogo } from "./TechnologyLogo";
 import { JsonLd } from "./ui";
-import WhyPyOps from "./WhyPyOps";
-import ServiceUseCasePanels, { industryPanel, PanelIcon, type UseCasePanel } from "./ServiceUseCasePanels";
+import { industryPanel, PanelIcon, type UseCasePanel } from "./ServiceUseCasePanels";
 import ServiceCards, { categoryServiceCards, serviceCardTone } from "./ServiceCards";
-import ServiceIndustryShowcase from "./ServiceIndustryShowcase";
-import WebClientTestimonial from "./WebClientTestimonial";
-import WebContact from "./WebContact";
-import WebTechStack from "./WebTechStack";
-import WebDevelopmentProcess from "./WebDevelopmentProcess";
 import { groupServiceTools, serviceProcess } from "./ServiceSectionHelpers";
 import { site } from "@/lib/site";
 import type { Category } from "@/lib/content";
@@ -38,7 +33,7 @@ const processSteps = [
 ];
 const apps = [["phone","Business Apps","business-management-apps"],["cart","E-commerce Apps","e-commerce-mobile-apps"],["people","On-Demand Apps","on-demand-service-apps"],["building","Enterprise Apps",""]];
 const industries = [["graduation","Education"],["heart","Healthcare"],["cart","Retail & E-commerce"],["database","Finance"],["truck","Logistics"],["factory","Manufacturing"]];
-const faqs = [
+export const faqs = [
   ["Should I choose a native or cross-platform mobile app?","Native development is useful for platform-specific features or demanding performance. Cross-platform frameworks may reduce duplicated effort. We recommend an approach based on your goals, budget and technical requirements."],
   ["How long does it take to develop a mobile app?","Timing depends on the feature set, integrations, design complexity, testing and release requirements. We agree on milestones and a delivery estimate after discovery."],
   ["Can you publish the app to the App Store and Play Store?","We can assist with store setup, release builds and submission under your developer accounts. Approval and review timelines depend on each store."],
@@ -112,24 +107,23 @@ export default function MobileAppDevelopment({category}:{category:Category}) {
         <ul className="fd-benefits" aria-label="Mobile app development benefits">{benefits.map(([icon,label])=><li key={label}><MobileIcon name={icon}/><span>{label}</span></li>)}</ul>
       </div></section>
       <section className="fd-overview" aria-labelledby="ma-overview-title"><div className="wrap fd-wrap fd-overview-grid"><MobileOverviewArt/><div className="fd-overview-copy"><p className="fd-label">Overview</p><h2 id="ma-overview-title">Modern <span className="ma-gradient">Mobile App Solutions</span> for Every Business</h2><p>We design and develop intuitive, feature-rich mobile apps tailored to your business needs — from startups to large enterprises, across iOS and Android.</p><ul>{["Custom, scalable and future-ready mobile apps","Engaging UI/UX for exceptional user experiences","Seamless integration with APIs, cloud and third-party services"].map(item=><li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul></div></div></section>
-      <ServiceCards category={category} cards={[
+    </div>
+    <ServicePageContent
+      category={category}
+      cards={<ServiceCards category={category} cards={[
         ...services.map((s, index)=>({title:s.title, description:s.description, href:destination(s.slug,s.title), icon:["iOS","Android","Flutter","React Native"].includes(s.icon)?<MobileLogo name={s.icon}/>:<MobileIcon name={s.icon}/>, tone:serviceCardTone(s.icon,index)})),
         ...categoryServiceCards(category,extraServices),
-      ]}/>
-      <WebTechStack service={category.name} groups={getStackGroups(category)}/>
-      <WebDevelopmentProcess service={category.name} steps={getProcessSteps()}/>
-    </div>
-    <WhyPyOps/>
-    <div className="fd-page bd-page bd-lower ma-page">
-      <ServiceUseCasePanels panels={getUseCasePanels(category)}/>
-      <ServiceIndustryShowcase category={category} panels={getUseCasePanels(category)}/>
-      <WebClientTestimonial/>
-      <WebContact service={category.name}/>
-      <section className="bd-questions" aria-labelledby="ma-faq-title"><div className="wrap fd-wrap bd-faq-layout">
+      ]}/>}
+      panels={getUseCasePanels(category)}
+      steps={getProcessSteps()}
+      groups={getStackGroups(category)}
+      upperClassName="fd-page bd-page ma-page"
+      lowerClassName="fd-page bd-page bd-lower ma-page"
+      faq={<section className="bd-questions" aria-labelledby="ma-faq-title"><div className="wrap fd-wrap bd-faq-layout">
         <div className="bd-faq-copy"><p className="fd-label">Frequently Asked Questions</p><h2 id="ma-faq-title">FAQs</h2><p>Quick answers to common questions about our mobile app development services.</p></div>
-        <div className="bd-faq-list">{faqs.map(([q,a])=><details key={q} name="mobile-app-faq"><summary><span>{q}</span><span className="bd-plus" aria-hidden="true"/></summary><p>{a}</p></details>)}</div>
+        <div className="bd-faq-list">{faqs.map(([q,a])=><details key={q} name="mobile-app-faq"><summary><span>{q}</span><span className="bd-plus" aria-hidden="true"/></summary><div className="pyops-faq-answer"><p>{a}</p></div></details>)}</div>
         <aside className="bd-consult"><div><MobileIcon name="send"/><h2>Let’s Build Your Mobile App</h2></div><p>Have an app idea? Discuss your requirements with our experts today.</p><Link href={quote(category.name)}>Get a Free Consultation <span aria-hidden="true">→</span></Link></aside>
-      </div></section>
-    </div>
+      </div></section>}
+    />
   </>;
 }

@@ -1,14 +1,9 @@
 import Link from "next/link";
+import ServicePageContent from "./ServicePageContent";
 import { Icon } from "./Icon";
 import { JsonLd } from "./ui";
-import WhyPyOps from "./WhyPyOps";
-import ServiceUseCasePanels, { industryPanel, PanelIcon, type UseCasePanel } from "./ServiceUseCasePanels";
+import { industryPanel, PanelIcon, type UseCasePanel } from "./ServiceUseCasePanels";
 import ServiceCards, { categoryServiceCards, serviceCardTone } from "./ServiceCards";
-import ServiceIndustryShowcase from "./ServiceIndustryShowcase";
-import WebClientTestimonial from "./WebClientTestimonial";
-import WebContact from "./WebContact";
-import WebTechStack from "./WebTechStack";
-import WebDevelopmentProcess from "./WebDevelopmentProcess";
 import { groupServiceTools, serviceProcess } from "./ServiceSectionHelpers";
 import { site } from "@/lib/site";
 import type { Category } from "@/lib/content";
@@ -37,7 +32,7 @@ const processSteps = [
 ];
 const types = [["google","SEO","search-engine-optimization"],["cursor","PPC (Google Ads)","google-ads-management"],["meta","Meta Ads (Facebook/Instagram)","social-media-marketing"],["linkedin","LinkedIn Marketing","social-media-marketing"],["youtube","YouTube Marketing","google-ads-management"],["mail","Email Marketing",""]];
 const industries = [["store","Retail & E-commerce"],["graduation","Education"],["heart","Healthcare"],["building","Real Estate"],["factory","Manufacturing"],["briefcase","Corporate"]];
-const faqs = [
+export const faqs = [
   ["How long does it take to see SEO results?","SEO results vary with competition, the starting condition of the site and ongoing content and technical work. Meaningful organic growth often takes several months, and we monitor progress against agreed goals."],
   ["Which digital marketing services are best for my business?","We assess your business goals, audience, budget and existing performance to recommend a suitable mix of SEO, content, paid advertising and social channels."],
   ["Do you manage both organic SEO and paid advertising?","We offer organic SEO and paid campaign services, with objectives, budgets and reporting agreed for each."],
@@ -126,24 +121,23 @@ export default function SeoDigitalMarketing({category}:{category:Category}) {
         <ul className="fd-benefits" aria-label="SEO and digital marketing benefits">{benefits.map(([icon,label])=><li key={label}><MarketingIcon name={icon}/><span>{label}</span></li>)}</ul>
       </div></section>
       <section className="fd-overview" aria-labelledby="sdm-overview-title"><div className="wrap fd-wrap fd-overview-grid"><div className="sdm-art sdm-overview-art" aria-hidden="true"/><div className="fd-overview-copy"><p className="fd-label">Overview</p><h2 id="sdm-overview-title">End-to-End SEO &amp; Digital <span className="sdm-gradient">Marketing Solutions</span></h2><p>We help businesses build a strong online presence, attract the right audience and turn them into loyal customers through proven SEO and digital marketing practices.</p><ul>{["Improve search engine rankings and organic traffic","Run targeted marketing campaigns focused on conversions","Grow brand reach, engagement and revenue"].map(item=><li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul></div></div></section>
-      <ServiceCards category={category} cards={[
+    </div>
+    <ServicePageContent
+      category={category}
+      cards={<ServiceCards category={category} cards={[
         ...services.map((s, index)=>({title:s.title, description:s.description, href:destination(s.slug,s.title), icon:<MarketingIcon name={s.icon}/>, tone:serviceCardTone(s.icon,index)})),
         ...categoryServiceCards(category,extraServices),
-      ]}/>
-      <WebTechStack service={category.name} groups={getStackGroups(category)}/>
-      <WebDevelopmentProcess service={category.name} steps={getProcessSteps()}/>
-      <ServiceUseCasePanels panels={getUseCasePanels(category)}/>
-      <ServiceIndustryShowcase category={category} panels={getUseCasePanels(category)}/>
-    </div>
-    <WhyPyOps/>
-    <div className="fd-page bd-page bd-lower sdm-page">
-      <WebClientTestimonial/>
-      <WebContact service={category.name}/>
-      <section className="bd-questions" aria-labelledby="sdm-faq-title"><div className="wrap fd-wrap bd-faq-layout">
+      ]}/>}
+      panels={getUseCasePanels(category)}
+      steps={getProcessSteps()}
+      groups={getStackGroups(category)}
+      upperClassName="fd-page bd-page sdm-page"
+      lowerClassName="fd-page bd-page bd-lower sdm-page"
+      faq={<section className="bd-questions" aria-labelledby="sdm-faq-title"><div className="wrap fd-wrap bd-faq-layout">
         <div className="bd-faq-copy"><p className="fd-label">Frequently Asked Questions</p><h2 id="sdm-faq-title">FAQs</h2><p>Find quick answers to common questions about our SEO & digital marketing services.</p></div>
-        <div className="bd-faq-list">{faqs.map(([q,a])=><details key={q} name="seo-faq"><summary><span>{q}</span><span className="bd-plus" aria-hidden="true"/></summary><p>{a}</p></details>)}</div>
+        <div className="bd-faq-list">{faqs.map(([q,a])=><details key={q} name="seo-faq"><summary><span>{q}</span><span className="bd-plus" aria-hidden="true"/></summary><div className="pyops-faq-answer"><p>{a}</p></div></details>)}</div>
         <aside className="bd-consult"><div><MarketingIcon name="megaphone"/><h2>Let’s Grow Your Business Online</h2></div><p>Share your business goals and get a custom SEO & digital marketing plan.</p><Link href={quote(category.name)}>Get a Free Consultation <span aria-hidden="true">→</span></Link></aside>
-      </div></section>
-    </div>
+      </div></section>}
+    />
   </>;
 }

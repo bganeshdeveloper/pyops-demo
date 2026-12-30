@@ -9,7 +9,7 @@
   top: -55%;
   bottom: -55%;
   left: -105%;
-  width: 64%;
+  width: 72%;
   transform: skewX(-24deg);
   pointer-events: none;
   background: linear-gradient(90deg, transparent, rgba(255,255,255,.24) 22%, rgba(255,255,255,.96) 50%, rgba(255,255,255,.24) 78%, transparent);
@@ -17,9 +17,9 @@
 }
 @keyframes quoteShineSweep {
   0% { left: -105%; opacity: 1; }
-  28% { left: 155%; opacity: 1; }
-  29%, 100% { left: 155%; opacity: 0; }
+  32% { left: 155%; opacity: 1; }
+  33%, 100% { left: 155%; opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .shineLayer { animation: none; display: none; }
+  :global(html:not([data-pyops-motion-mode="full"])) .shineLayer { animation: none; display: none; }
 }

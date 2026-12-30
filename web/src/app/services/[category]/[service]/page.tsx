@@ -5,7 +5,7 @@ import ServiceDetailSections from "@/components/ServiceDetailSections";
 import ServiceEngagement from "@/components/ServiceEngagement";
 import WebsiteSubServiceHero, { hasDesignedSubServiceHero } from "@/components/WebsiteSubServiceHero";
 import ReferenceSubServiceHero, { getReferenceSubServiceHero } from "@/components/ReferenceSubServiceHero";
-import { Cta, JsonLd, PageHero } from "@/components/ui";
+import { JsonLd, PageHero } from "@/components/ui";
 import { getServices } from "@/lib/content";
 import { meta } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -38,9 +38,7 @@ export default async function Page(p: P) {
         </div>
       </div>}
       <ServiceEngagement category={c}/>
-      <ServiceCards category={c} related cards={categoryServiceCards(c,c.services.filter(x=>x.slug!==s.slug).slice(0,6))}/>
-      <ServiceDetailSections category={c} service={s.name}/>
-      <Cta />
+      <ServiceDetailSections category={c} service={s.name} summary={s.summary} cards={<ServiceCards category={c} related cards={categoryServiceCards(c,c.services.filter(x=>x.slug!==s.slug).slice(0,6))}/>}/>
     </>
   );
 }

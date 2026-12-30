@@ -1,12 +1,12 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Cta, JsonLd, PageHero } from "@/components/ui";
-import { getPosts } from "@/lib/content";
+import { getBlogEntries } from "@/lib/content";
 import { meta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 type P = { params: Promise<{ slug: string }> };
-const find = async (p: P) => { const { slug } = await p.params; return (await getPosts()).find((x) => x.slug === slug); };
+const find = async (p: P) => { const { slug } = await p.params; return (await getBlogEntries()).find((x) => x.slug === slug); };
 export async function generateMetadata(p: P) {
   const e = await find(p);
   return e ? meta(`/blog/${e.slug}`, e.seo_title || e.title, e.seo_description || e.summary) : {};

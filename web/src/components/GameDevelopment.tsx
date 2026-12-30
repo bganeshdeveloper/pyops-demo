@@ -1,14 +1,9 @@
 import Link from "next/link";
+import ServicePageContent from "./ServicePageContent";
 import { Icon } from "./Icon";
 import { JsonLd } from "./ui";
-import WhyPyOps from "./WhyPyOps";
-import ServiceUseCasePanels, { industryPanel, commonIndustryPanel, PanelIcon, type UseCasePanel } from "./ServiceUseCasePanels";
+import { industryPanel, commonIndustryPanel, PanelIcon, type UseCasePanel } from "./ServiceUseCasePanels";
 import ServiceCards, { categoryServiceCards, serviceCardTone } from "./ServiceCards";
-import ServiceIndustryShowcase from "./ServiceIndustryShowcase";
-import WebClientTestimonial from "./WebClientTestimonial";
-import WebContact from "./WebContact";
-import WebTechStack from "./WebTechStack";
-import WebDevelopmentProcess from "./WebDevelopmentProcess";
 import { groupServiceTools, serviceProcess } from "./ServiceSectionHelpers";
 import { site } from "@/lib/site";
 import type { Category } from "@/lib/content";
@@ -38,7 +33,7 @@ const processSteps = [
 const genres = [["swords","Action"],["car","Racing"],["target","Strategy"],["puzzle","Puzzle"],["game","Adventure"],["ball","Sports"],["joystick","Simulation"],["skull","RPG"]];
 const platforms = [["android","Android","mobile-game-development"],["apple","iOS","mobile-game-development"],["windows","PC (Windows)",""],["macos","macOS",""],["game","Console (PS / Xbox)",""],["globe","Web (HTML5)","web-based-games"],["vr","VR / AR",""]];
 const industries = [["graduation","Education","Educational Games"],["heart","Healthcare","Therapy & Training Games"],["building","Corporate","Gamification & Training"],["megaphone","Marketing","Brand & Ad Games"],["game","Entertainment","Casual & AAA Games"]];
-const faqs = [
+export const faqs = [
   ["What types of games do you develop?","We develop original 2D, 3D, mobile, PC, web, multiplayer and immersive game concepts based on the project scope, audience and target platforms."],
   ["Which game engines do you use?","We evaluate Unity, Unreal Engine and Godot according to your gameplay, performance, graphics, platform and maintenance requirements."],
   ["Can you publish the game to app stores or gaming platforms?","We can assist with release preparation and submission through your developer accounts, subject to platform requirements and approvals."],
@@ -95,24 +90,23 @@ export default function GameDevelopment({category}:{category:Category}) {
         <ul className="fd-benefits" aria-label="Game development benefits">{benefits.map(([icon,label])=><li key={label}><GameIcon name={icon}/><span>{label}</span></li>)}</ul>
       </div></section>
       <section className="fd-overview" aria-labelledby="gd-overview-title"><div className="wrap fd-wrap fd-overview-grid"><div className="gd-art gd-overview-art" aria-hidden="true"/><div className="fd-overview-copy"><p className="fd-label">Overview</p><h2 id="gd-overview-title">Immersive Game <span className="gd-gradient">Development</span> for Modern <span className="gd-gradient">Platforms</span></h2><p>We create engaging, visually stunning and performance-driven games using proven engines and modern technologies. From concept and design to development, testing and publishing, we deliver game development solutions.</p><ul>{["Creative game concepts & engaging gameplay","High-quality graphics, animations and sound","Cross-platform, scalable and future-ready games"].map(item=><li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul></div></div></section>
-      <ServiceCards category={category} cards={[
+    </div>
+    <ServicePageContent
+      category={category}
+      cards={<ServiceCards category={category} cards={[
         ...services.map((s, index)=>({title:s.title, description:s.description, href:destination(s.slug,s.title), icon:<GameIcon name={s.icon}/>, tone:serviceCardTone(s.icon,index)})),
         ...categoryServiceCards(category,extraServices),
-      ]}/>
-      <WebTechStack service={category.name} groups={getStackGroups(category)}/>
-      <WebDevelopmentProcess service={category.name} steps={getProcessSteps()}/>
-      <ServiceUseCasePanels panels={getUseCasePanels(category)}/>
-      <ServiceIndustryShowcase category={category} panels={getUseCasePanels(category)}/>
-    </div>
-    <WhyPyOps/>
-    <div className="fd-page bd-page bd-lower gd-page">
-      <WebClientTestimonial/>
-      <WebContact service={category.name}/>
-      <section className="bd-questions" aria-labelledby="gd-faq-title"><div className="wrap fd-wrap bd-faq-layout">
+      ]}/>}
+      panels={getUseCasePanels(category)}
+      steps={getProcessSteps()}
+      groups={getStackGroups(category)}
+      upperClassName="fd-page bd-page gd-page"
+      lowerClassName="fd-page bd-page bd-lower gd-page"
+      faq={<section className="bd-questions" aria-labelledby="gd-faq-title"><div className="wrap fd-wrap bd-faq-layout">
         <div className="bd-faq-copy"><p className="fd-label">Frequently Asked Questions</p><h2 id="gd-faq-title">FAQs</h2><p>Find quick answers to common questions about our game development services.</p></div>
-        <div className="bd-faq-list">{faqs.map(([q,a])=><details key={q} name="game-faq"><summary><span>{q}</span><span className="bd-plus" aria-hidden="true"/></summary><p>{a}</p></details>)}</div>
+        <div className="bd-faq-list">{faqs.map(([q,a])=><details key={q} name="game-faq"><summary><span>{q}</span><span className="bd-plus" aria-hidden="true"/></summary><div className="pyops-faq-answer"><p>{a}</p></div></details>)}</div>
         <aside className="bd-consult"><div><GameIcon name="game"/><h2>Let’s Build Your Game</h2></div><p>Have a game idea? Share your requirements and get a development plan.</p><Link href={quote(category.name)}>Get a Free Consultation <span aria-hidden="true">→</span></Link></aside>
-      </div></section>
-    </div>
+      </div></section>}
+    />
   </>;
 }

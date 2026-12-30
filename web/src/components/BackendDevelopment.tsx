@@ -1,15 +1,10 @@
 import Link from "next/link";
+import ServicePageContent from "./ServicePageContent";
 import { Icon } from "./Icon";
 import { TechnologyLogo } from "./TechnologyLogo";
 import { JsonLd } from "./ui";
-import WhyPyOps from "./WhyPyOps";
-import ServiceUseCasePanels, { industryPanel, PanelIcon, type UseCasePanel } from "./ServiceUseCasePanels";
+import { industryPanel, PanelIcon, type UseCasePanel } from "./ServiceUseCasePanels";
 import ServiceCards, { categoryServiceCards, serviceCardTone } from "./ServiceCards";
-import ServiceIndustryShowcase from "./ServiceIndustryShowcase";
-import WebClientTestimonial from "./WebClientTestimonial";
-import WebContact from "./WebContact";
-import WebTechStack from "./WebTechStack";
-import WebDevelopmentProcess from "./WebDevelopmentProcess";
 import { groupServiceTools, serviceProcess } from "./ServiceSectionHelpers";
 import { site } from "@/lib/site";
 import type { Category } from "@/lib/content";
@@ -38,7 +33,7 @@ const processSteps = [
 ];
 const apps = [["monitor","Web Applications"],["cloud","SaaS Platforms"],["cart","E-commerce Systems"],["clipboard","Admin Dashboards"],["layout","Business & Enterprise Portals"]];
 const industries = [["graduation","Education"],["heart","Healthcare"],["cart","Retail & E-commerce"],["building","Finance"],["truck","Logistics"],["factory","Manufacturing"]];
-const faqs = [
+export const faqs = [
   ["What backend technologies do you recommend for my project?","We select technologies based on the project's data needs, expected traffic, integrations, team skills and long-term maintenance. Node.js, Laravel, Python, Java and relational or document databases are among the options we evaluate."],
   ["Can you build and integrate custom APIs?","Yes. We design versioned, documented REST or GraphQL APIs and integrate third-party services where their interfaces and access requirements permit."],
   ["How do you ensure the security of backend applications?","We plan authentication, authorization, input validation, secure configuration, dependency checks and testing around the project's risks and agreed requirements."],
@@ -120,24 +115,23 @@ export default function BackendDevelopment({category}:{category:Category}) {
         <ul className="fd-benefits" aria-label="Backend development benefits">{benefits.map(([icon,label])=><li key={label}><BackendIcon name={icon}/><span>{label}</span></li>)}</ul>
       </div></section>
       <section className="fd-overview" aria-labelledby="bd-overview-title"><div className="wrap fd-wrap fd-overview-grid"><BackendOverviewArt/><div className="fd-overview-copy"><p className="fd-label">Overview</p><h2 id="bd-overview-title">Robust Backend Solutions for Modern Applications</h2><p>We design and develop secure, scalable backend systems that handle business logic, data processing, integrations and high-traffic requirements.</p><ul>{["Powerful and scalable architectures","Secure, high-performance and reliable APIs","Seamless integration with frontend and third-party services"].map(item=><li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul></div></div></section>
-      <ServiceCards category={category} cards={[
+    </div>
+    <ServicePageContent
+      category={category}
+      cards={<ServiceCards category={category} cards={[
         ...services.map((s, index)=>({title:s.title, description:s.description, href:destination(s.slug,s.title), icon:<BackendIcon name={s.icon}/>, tone:serviceCardTone(s.icon,index)})),
         ...categoryServiceCards(category,extraServices),
-      ]}/>
-      <WebTechStack service={category.name} groups={getStackGroups(category)}/>
-      <WebDevelopmentProcess service={category.name} steps={getProcessSteps()}/>
-    </div>
-    <WhyPyOps/>
-    <div className="fd-page bd-page bd-lower">
-      <ServiceUseCasePanels panels={getUseCasePanels(category)}/>
-      <ServiceIndustryShowcase category={category} panels={getUseCasePanels(category)}/>
-      <WebClientTestimonial/>
-      <WebContact service={category.name}/>
-      <section className="bd-questions" aria-labelledby="bd-faq-title"><div className="wrap fd-wrap bd-faq-layout">
+      ]}/>}
+      panels={getUseCasePanels(category)}
+      steps={getProcessSteps()}
+      groups={getStackGroups(category)}
+      upperClassName="fd-page bd-page"
+      lowerClassName="fd-page bd-page bd-lower"
+      faq={<section className="bd-questions" aria-labelledby="bd-faq-title"><div className="wrap fd-wrap bd-faq-layout">
         <div className="bd-faq-copy"><p className="fd-label">Frequently Asked Questions</p><h2 id="bd-faq-title">FAQs</h2><p>Quick answers to common questions about our backend development services.</p></div>
-        <div className="bd-faq-list">{faqs.map(([q,a])=><details key={q} name="backend-faq"><summary><span>{q}</span><span className="bd-plus" aria-hidden="true"/></summary><p>{a}</p></details>)}</div>
+        <div className="bd-faq-list">{faqs.map(([q,a])=><details key={q} name="backend-faq"><summary><span>{q}</span><span className="bd-plus" aria-hidden="true"/></summary><div className="pyops-faq-answer"><p>{a}</p></div></details>)}</div>
         <aside className="bd-consult"><div><BackendIcon name="send"/><h2>Let’s Build Your Backend Solution</h2></div><p>Have a project in mind? Discuss your requirements with our experts today.</p><Link href={quote(category.name)}>Get a Free Consultation <span aria-hidden="true">→</span></Link></aside>
-      </div></section>
-    </div>
+      </div></section>}
+    />
   </>;
 }

@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import BrandWordmark from "./BrandWordmark";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { nav } from "@/lib/site";
@@ -53,7 +54,7 @@ export default function Header({ cats }: { cats: { slug: string; name: string }[
     <div className="reference-header-bar mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-8 xl:h-[80px] xl:px-10">
       <Link href="/" onPointerEnter={hoverClose} onClick={close} aria-label="PyOps Tech Solutions home" className="flex shrink-0 items-center gap-3">
         <img className="reference-header-logo pyops-logo-mark" style={{ mixBlendMode: "multiply", background: "transparent" }} src="/pyops-company-logo.webp" alt="" width={200} height={200}/>
-        <span className="reference-header-wordmark"><strong><span className="pyops-name-py" style={{ color: "#7616b5" }}>Py</span><span className="pyops-name-ops" style={{ color: "#b72079" }}>Ops.</span></strong><small>TECH SOLUTIONS</small></span>
+        <BrandWordmark className="reference-header-wordmark"/>
       </Link>
       <nav aria-label="Main navigation" className="hidden items-center gap-0.5 xl:flex">
         <button id="desktop-services-toggle" onPointerEnter={hoverOpen} type="button" className={cls} aria-current={active('/services') ? 'page' : undefined} aria-expanded={open === 'services'} aria-controls="services-menu" onClick={e => { if (e.detail === 0 || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) toggle("services"); else setMenu({ name: "services", path }); }}><span className="reference-services-label">Services</span><span className="reference-services-chevron">{chevron}</span></button>{links}

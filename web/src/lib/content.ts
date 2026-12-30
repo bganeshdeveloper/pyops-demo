@@ -1,4 +1,5 @@
 import fallback from "@/content/services.json";
+import { concepts, referenceArticles } from "./reference-content";
 
 export type Service = { name: string; slug: string; summary: string; body?: string; seo_title?: string; seo_description?: string };
 export type Category = { slug: string; name: string; icon: string; intro: string; stack: string[]; deliverables: string[]; services: Service[] };
@@ -18,7 +19,9 @@ async function get<T>(path: string, empty: T): Promise<T> {
 }
 export const getServices = () => get<Category[]>("services", fallback as Category[]);
 export const getProjects = () => get<Entry[]>("projects", []);
+export const getPortfolioEntries = async () => { const entries=await getProjects(); return entries.length?entries:concepts; };
 export const getPosts = () => get<Entry[]>("posts", []);
+export const getBlogEntries = async () => { const entries=await getPosts(); return entries.length?entries:referenceArticles; };
 export const getTestimonials = () => get<Testimonial[]>("testimonials", []);
 export const getJobs = () => get<Job[]>("jobs", []);
 export const getSeo = () => get<{ path: string; title: string; description: string }[]>("seo", []);

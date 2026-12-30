@@ -1,14 +1,9 @@
 import Link from "next/link";
+import ServicePageContent from "./ServicePageContent";
 import { Icon } from "./Icon";
 import { JsonLd } from "./ui";
-import WhyPyOps from "./WhyPyOps";
-import ServiceUseCasePanels, { industryPanel, PanelIcon, type UseCasePanel } from "./ServiceUseCasePanels";
+import { industryPanel, PanelIcon, type UseCasePanel } from "./ServiceUseCasePanels";
 import ServiceCards, { categoryServiceCards, serviceCardTone } from "./ServiceCards";
-import ServiceIndustryShowcase from "./ServiceIndustryShowcase";
-import WebClientTestimonial from "./WebClientTestimonial";
-import WebContact from "./WebContact";
-import WebTechStack from "./WebTechStack";
-import WebDevelopmentProcess from "./WebDevelopmentProcess";
 import { groupServiceTools, serviceProcess } from "./ServiceSectionHelpers";
 import { site } from "@/lib/site";
 import type { Category } from "@/lib/content";
@@ -37,7 +32,7 @@ const processSteps = [
 ];
 const types = [["building","ERP Systems","business-management-software"],["people","CRM Systems","business-management-software"],["id-card","HRMS Solutions","enterprise-application-development"],["cube","Inventory & Supply Chain","business-management-software"],["clipboard","Project Management","admin-dashboard-development"],["folder","Document Management","enterprise-application-development"]];
 const industries = [["graduation","Education"],["heart","Healthcare"],["store","Retail & E-commerce"],["factory","Manufacturing"],["building","Real Estate"],["briefcase","Corporate"]];
-const faqs = [
+export const faqs = [
   ["What types of enterprise software do you develop?","We develop bespoke business software, enterprise applications, SaaS platforms, dashboards and management systems based on your needs."],
   ["Can you integrate with our existing systems?","Yes. We assess your existing systems, data flows and available interfaces to plan API integrations and suitable migration or compatibility work."],
   ["How do you ensure data security and compliance?","We plan security controls, access management, testing and data handling around project requirements. Specific compliance obligations and verification are agreed according to your organization and applicable standards."],
@@ -127,24 +122,23 @@ export default function SoftwareEnterprise({category}:{category:Category}) {
         <ul className="fd-benefits" aria-label="Software and enterprise solutions benefits">{benefits.map(([icon,label])=><li key={label}><EnterpriseIcon name={icon}/><span>{label}</span></li>)}</ul>
       </div></section>
       <section className="fd-overview" aria-labelledby="ses-overview-title"><div className="wrap fd-wrap fd-overview-grid"><div className="ses-art ses-overview-art" aria-hidden="true"/><div className="fd-overview-copy"><p className="fd-label">Overview</p><h2 id="ses-overview-title">Custom Software &amp; Enterprise <span className="ses-gradient">Solutions for Growing Businesses</span></h2><p>We design and develop end-to-end enterprise software solutions tailored to your unique business needs, helping you digitize operations, integrate processes and scale with confidence.</p><ul>{["Tailor-made enterprise systems for complex business workflows","Integrate with existing tools, software and third-party platforms","Improve productivity, visibility and decision-making across your organization"].map(item=><li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul></div></div></section>
-      <ServiceCards category={category} cards={[
+    </div>
+    <ServicePageContent
+      category={category}
+      cards={<ServiceCards category={category} cards={[
         ...services.map((s, index)=>({title:s.title, description:s.description, href:destination(s.slug,s.title), icon:<EnterpriseIcon name={s.icon}/>, tone:serviceCardTone(s.icon,index)})),
         ...categoryServiceCards(category,extraServices),
-      ]}/>
-      <WebTechStack service={category.name} groups={getStackGroups(category)}/>
-      <WebDevelopmentProcess service={category.name} steps={getProcessSteps()}/>
-      <ServiceUseCasePanels panels={getUseCasePanels(category)}/>
-      <ServiceIndustryShowcase category={category} panels={getUseCasePanels(category)}/>
-    </div>
-    <WhyPyOps/>
-    <div className="fd-page bd-page bd-lower ses-page">
-      <WebClientTestimonial/>
-      <WebContact service={category.name}/>
-      <section className="bd-questions" aria-labelledby="ses-faq-title"><div className="wrap fd-wrap bd-faq-layout">
+      ]}/>}
+      panels={getUseCasePanels(category)}
+      steps={getProcessSteps()}
+      groups={getStackGroups(category)}
+      upperClassName="fd-page bd-page ses-page"
+      lowerClassName="fd-page bd-page bd-lower ses-page"
+      faq={<section className="bd-questions" aria-labelledby="ses-faq-title"><div className="wrap fd-wrap bd-faq-layout">
         <div className="bd-faq-copy"><p className="fd-label">Frequently Asked Questions</p><h2 id="ses-faq-title">FAQs</h2><p>Find quick answers to common questions about our software & enterprise solutions.</p></div>
-        <div className="bd-faq-list">{faqs.map(([q,a])=><details key={q} name="enterprise-faq"><summary><span>{q}</span><span className="bd-plus" aria-hidden="true"/></summary><p>{a}</p></details>)}</div>
+        <div className="bd-faq-list">{faqs.map(([q,a])=><details key={q} name="enterprise-faq"><summary><span>{q}</span><span className="bd-plus" aria-hidden="true"/></summary><div className="pyops-faq-answer"><p>{a}</p></div></details>)}</div>
         <aside className="bd-consult"><div><EnterpriseIcon name="monitor"/><h2>Let’s Build Your Enterprise Solution</h2></div><p>Share your business requirements and get a tailored software solution today.</p><Link href={quote(category.name)}>Get a Free Consultation <span aria-hidden="true">→</span></Link></aside>
-      </div></section>
-    </div>
+      </div></section>}
+    />
   </>;
 }

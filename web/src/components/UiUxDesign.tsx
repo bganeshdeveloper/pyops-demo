@@ -1,14 +1,9 @@
 import Link from "next/link";
+import ServicePageContent from "./ServicePageContent";
 import { Icon } from "./Icon";
 import { JsonLd } from "./ui";
-import WhyPyOps from "./WhyPyOps";
-import ServiceUseCasePanels, { industryPanel, PanelIcon, type UseCasePanel } from "./ServiceUseCasePanels";
+import { industryPanel, PanelIcon, type UseCasePanel } from "./ServiceUseCasePanels";
 import ServiceCards, { categoryServiceCards, serviceCardTone } from "./ServiceCards";
-import ServiceIndustryShowcase from "./ServiceIndustryShowcase";
-import WebClientTestimonial from "./WebClientTestimonial";
-import WebContact from "./WebContact";
-import WebTechStack from "./WebTechStack";
-import WebDevelopmentProcess from "./WebDevelopmentProcess";
 import { groupServiceTools, serviceProcess } from "./ServiceSectionHelpers";
 import { site } from "@/lib/site";
 import type { Category } from "@/lib/content";
@@ -37,7 +32,7 @@ const processSteps = [
 ];
 const types = [["monitor","Website UI/UX","website-ui-ux-design"],["phone","Mobile App Design","mobile-app-ui-ux-design"],["grid","Web App Design","website-ui-ux-design"],["settings","SaaS Product Design",""],["stack","Dashboard & Admin UI","dashboard-design"],["crown","Design Systems","brand-identity"]];
 const industries = [["graduation","Education"],["heart","Healthcare"],["cart","E-commerce"],["bank","Finance"],["factory","Manufacturing"],["building","Real Estate"]];
-const faqs = [
+export const faqs = [
   ["What’s the difference between UI and UX design?","UI design focuses on the visual and interactive interface, while UX design focuses on the overall experience, including usability, user needs and how easily people complete their goals."],
   ["Do you design for both web and mobile applications?","Yes. We design responsive websites, web applications and mobile experiences tailored to the intended users and platforms."],
   ["Will you conduct user research and testing?","We can include interviews, usability research and prototype testing based on the project scope, target audience and available resources."],
@@ -104,24 +99,23 @@ export default function UiUxDesign({category}:{category:Category}) {
         <ul className="fd-benefits" aria-label="UI/UX design benefits">{benefits.map(([icon,label])=><li key={label}><DesignIcon name={icon}/><span>{label}</span></li>)}</ul>
       </div></section>
       <section className="fd-overview" aria-labelledby="uxd-overview-title"><div className="wrap fd-wrap fd-overview-grid"><div className="uxd-art uxd-overview-art" aria-hidden="true"/><div className="fd-overview-copy"><p className="fd-label">Overview</p><h2 id="uxd-overview-title">Design Experiences <span className="uxd-gradient">People Love</span></h2><p>We combine user research, creativity and usability best practices to design seamless, accessible and high-impact digital experiences for web, mobile and enterprise applications.</p><ul>{["Intuitive and goal-driven user experiences","Modern, consistent and brand-aligned interfaces","Designs that improve engagement and conversions"].map(item=><li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul></div></div></section>
-      <ServiceCards category={category} cards={[
+    </div>
+    <ServicePageContent
+      category={category}
+      cards={<ServiceCards category={category} cards={[
         ...services.map((s, index)=>({title:s.title, description:s.description, href:destination(s.slug,s.title), icon:<DesignIcon name={s.icon}/>, tone:serviceCardTone(s.icon,index)})),
         ...categoryServiceCards(category,extraServices),
-      ]}/>
-      <WebTechStack service={category.name} groups={getStackGroups(category)}/>
-      <WebDevelopmentProcess service={category.name} steps={getProcessSteps()}/>
-      <ServiceUseCasePanels panels={getUseCasePanels(category)}/>
-      <ServiceIndustryShowcase category={category} panels={getUseCasePanels(category)}/>
-    </div>
-    <WhyPyOps/>
-    <div className="fd-page bd-page bd-lower uxd-page">
-      <WebClientTestimonial/>
-      <WebContact service={category.name}/>
-      <section className="bd-questions" aria-labelledby="uxd-faq-title"><div className="wrap fd-wrap bd-faq-layout">
+      ]}/>}
+      panels={getUseCasePanels(category)}
+      steps={getProcessSteps()}
+      groups={getStackGroups(category)}
+      upperClassName="fd-page bd-page uxd-page"
+      lowerClassName="fd-page bd-page bd-lower uxd-page"
+      faq={<section className="bd-questions" aria-labelledby="uxd-faq-title"><div className="wrap fd-wrap bd-faq-layout">
         <div className="bd-faq-copy"><p className="fd-label">Frequently Asked Questions</p><h2 id="uxd-faq-title">FAQs</h2><p>Find quick answers to common questions about our UI/UX design services.</p></div>
-        <div className="bd-faq-list">{faqs.map(([q,a])=><details key={q} name="uiux-faq"><summary><span>{q}</span><span className="bd-plus" aria-hidden="true"/></summary><p>{a}</p></details>)}</div>
+        <div className="bd-faq-list">{faqs.map(([q,a])=><details key={q} name="uiux-faq"><summary><span>{q}</span><span className="bd-plus" aria-hidden="true"/></summary><div className="pyops-faq-answer"><p>{a}</p></div></details>)}</div>
         <aside className="bd-consult"><div><DesignIcon name="bezier"/><h2>Let’s Design Your Next Product</h2></div><p>Share your idea and let’s create a powerful user experience together.</p><Link href={quote(category.name)}>Get a Free Consultation <span aria-hidden="true">→</span></Link></aside>
-      </div></section>
-    </div>
+      </div></section>}
+    />
   </>;
 }

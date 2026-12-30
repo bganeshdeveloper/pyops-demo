@@ -1,14 +1,9 @@
 import Link from "next/link";
+import ServicePageContent from "./ServicePageContent";
 import { Icon } from "./Icon";
 import { JsonLd } from "./ui";
-import WhyPyOps from "./WhyPyOps";
-import ServiceUseCasePanels, { industryPanel, PanelIcon, type UseCasePanel } from "./ServiceUseCasePanels";
+import { industryPanel, PanelIcon, type UseCasePanel } from "./ServiceUseCasePanels";
 import ServiceCards, { categoryServiceCards, serviceCardTone } from "./ServiceCards";
-import ServiceIndustryShowcase from "./ServiceIndustryShowcase";
-import WebClientTestimonial from "./WebClientTestimonial";
-import WebContact from "./WebContact";
-import WebTechStack from "./WebTechStack";
-import WebDevelopmentProcess from "./WebDevelopmentProcess";
 import { groupServiceTools, serviceProcess } from "./ServiceSectionHelpers";
 import { site } from "@/lib/site";
 import type { Category } from "@/lib/content";
@@ -37,7 +32,7 @@ const processSteps = [
 ];
 const types = [["cart","Auto Order Processing","order-management-systems"],["cube","Inventory Sync","inventory-management-systems"],["truck","Shipping Automation","workflow-automation"],["mail","Abandoned Cart Recovery",""],["gift","Loyalty & Rewards","customer-management-systems"],["news","Auto Invoicing","invoice-and-billing-systems"]];
 const industries = [["store","Retail"],["shirt","Fashion"],["monitor","Electronics"],["basket","Grocery"],["beauty","Health & Beauty"],["sofa","Home & Furniture"]];
-const faqs = [
+export const faqs = [
   ["What e-commerce platforms do you support?","We work with platforms including Shopify, WooCommerce, Magento and BigCommerce depending on your requirements, integrations and available APIs."],
   ["Can you automate my existing online store?","Yes. We can assess your existing store and automate suitable processes such as order handling, stock synchronization, billing and customer workflows."],
   ["Do you integrate with marketplaces like Amazon or Flipkart?","We can plan marketplace integrations where the relevant seller accounts, API permissions and platform capabilities allow them."],
@@ -118,24 +113,23 @@ export default function EcommerceAutomation({category}:{category:Category}) {
         <ul className="fd-benefits" aria-label="E-commerce automation benefits">{benefits.map(([icon,label])=><li key={label}><CommerceIcon name={icon}/><span>{label}</span></li>)}</ul>
       </div></section>
       <section className="fd-overview" aria-labelledby="eca-overview-title"><div className="wrap fd-wrap fd-overview-grid"><div className="eca-art eca-overview-art" aria-hidden="true"/><div className="fd-overview-copy"><p className="fd-label">Overview</p><h2 id="eca-overview-title">Smart Automation for <span className="eca-gradient">Modern E-commerce</span></h2><p>We build and integrate automation solutions for e-commerce businesses to streamline operations, manage sales, inventory, orders and customer journeys across multiple platforms.</p><ul>{["Automate end-to-end e-commerce workflows","Integrate with popular stores, marketplaces and business tools","Improve efficiency, accuracy and customer experience"].map(item=><li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul></div></div></section>
-      <ServiceCards category={category} cards={[
+    </div>
+    <ServicePageContent
+      category={category}
+      cards={<ServiceCards category={category} cards={[
         ...services.map((s, index)=>({title:s.title, description:s.description, href:destination(s.slug,s.title), icon:<CommerceIcon name={s.icon}/>, tone:serviceCardTone(s.icon,index)})),
         ...categoryServiceCards(category,extraServices),
-      ]}/>
-      <WebTechStack service={category.name} groups={getStackGroups(category)}/>
-      <WebDevelopmentProcess service={category.name} steps={getProcessSteps()}/>
-      <ServiceUseCasePanels panels={getUseCasePanels(category)}/>
-      <ServiceIndustryShowcase category={category} panels={getUseCasePanels(category)}/>
-    </div>
-    <WhyPyOps/>
-    <div className="fd-page bd-page bd-lower eca-page">
-      <WebClientTestimonial/>
-      <WebContact service={category.name}/>
-      <section className="bd-questions" aria-labelledby="eca-faq-title"><div className="wrap fd-wrap bd-faq-layout">
+      ]}/>}
+      panels={getUseCasePanels(category)}
+      steps={getProcessSteps()}
+      groups={getStackGroups(category)}
+      upperClassName="fd-page bd-page eca-page"
+      lowerClassName="fd-page bd-page bd-lower eca-page"
+      faq={<section className="bd-questions" aria-labelledby="eca-faq-title"><div className="wrap fd-wrap bd-faq-layout">
         <div className="bd-faq-copy"><p className="fd-label">Frequently Asked Questions</p><h2 id="eca-faq-title">FAQs</h2><p>Find quick answers to common questions about our e-commerce automation services.</p></div>
-        <div className="bd-faq-list">{faqs.map(([q,a])=><details key={q} name="ecommerce-faq"><summary><span>{q}</span><span className="bd-plus" aria-hidden="true"/></summary><p>{a}</p></details>)}</div>
+        <div className="bd-faq-list">{faqs.map(([q,a])=><details key={q} name="ecommerce-faq"><summary><span>{q}</span><span className="bd-plus" aria-hidden="true"/></summary><div className="pyops-faq-answer"><p>{a}</p></div></details>)}</div>
         <aside className="bd-consult"><div><CommerceIcon name="cart"/><h2>Let’s Automate Your E-commerce Business</h2></div><p>Share your requirements and get a custom automation solution today.</p><Link href={quote(category.name)}>Get a Free Consultation <span aria-hidden="true">→</span></Link></aside>
-      </div></section>
-    </div>
+      </div></section>}
+    />
   </>;
 }

@@ -1,14 +1,9 @@
 import Link from "next/link";
+import ServicePageContent from "./ServicePageContent";
 import { Icon } from "./Icon";
 import { JsonLd } from "./ui";
-import WhyPyOps from "./WhyPyOps";
-import ServiceUseCasePanels, { industryPanel, PanelIcon, type UseCasePanel } from "./ServiceUseCasePanels";
+import { industryPanel, PanelIcon, type UseCasePanel } from "./ServiceUseCasePanels";
 import ServiceCards, { categoryServiceCards, serviceCardTone } from "./ServiceCards";
-import ServiceIndustryShowcase from "./ServiceIndustryShowcase";
-import WebClientTestimonial from "./WebClientTestimonial";
-import WebContact from "./WebContact";
-import WebTechStack from "./WebTechStack";
-import WebDevelopmentProcess from "./WebDevelopmentProcess";
 import { groupServiceTools, serviceProcess } from "./ServiceSectionHelpers";
 import { site } from "@/lib/site";
 import type { Category } from "@/lib/content";
@@ -37,7 +32,7 @@ const processSteps = [
 ];
 const types = [["briefcase","Business Websites","custom-wordpress-websites"],["cart","E-commerce Stores","woocommerce-development"],["news","Blog & News Sites","custom-wordpress-websites"],["graduation","LMS (eLearning)",""],["people","Membership Websites",""],["folder","Portfolio Websites","elementor-website-development"]];
 const industries = [["graduation","Education"],["heart","Healthcare"],["store","Retail & E-commerce"],["building","Real Estate"],["heart-hand","Non-Profit"],["settings","Corporate"]];
-const faqs = [
+export const faqs = [
   ["Can you build a fully custom WordPress website?","Yes. We can design and develop a WordPress website around your branding, content, workflows and functional requirements."],
   ["Do you provide WooCommerce development?","Yes. We can build and customize WooCommerce stores, including catalogues, checkout, payment integrations and store management based on your requirements."],
   ["Will my WordPress website be SEO-friendly?","We implement SEO-oriented page structure, metadata, responsive layouts and performance best practices. Search rankings depend on many factors beyond the website itself."],
@@ -94,24 +89,23 @@ export default function WordPressDevelopment({category}:{category:Category}) {
         <ul className="fd-benefits" aria-label="WordPress development benefits">{benefits.map(([icon,label])=><li key={label}><WordPressIcon name={icon}/><span>{label}</span></li>)}</ul>
       </div></section>
       <section className="fd-overview" aria-labelledby="wpd-overview-title"><div className="wrap fd-wrap fd-overview-grid"><div className="wpd-art wpd-overview-art" aria-hidden="true"/><div className="fd-overview-copy"><p className="fd-label">Overview</p><h2 id="wpd-overview-title">Professional <span className="wpd-gradient">WordPress</span> Solutions for Your Business</h2><p>We create high-performing, fully customized WordPress websites that are easy to manage, SEO-friendly and built to grow your business online.</p><ul>{["Custom, flexible and business-focused websites","Optimized for speed, security and SEO","Easy content management with long-term support"].map(item=><li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul></div></div></section>
-      <ServiceCards category={category} cards={[
+    </div>
+    <ServicePageContent
+      category={category}
+      cards={<ServiceCards category={category} cards={[
         ...services.map((s, index)=>({title:s.title, description:s.description, href:destination(s.slug,s.title), icon:<WordPressIcon name={s.icon}/>, tone:serviceCardTone(s.icon,index)})),
         ...categoryServiceCards(category,extraServices),
-      ]}/>
-      <WebTechStack service={category.name} groups={getStackGroups(category)}/>
-      <WebDevelopmentProcess service={category.name} steps={getProcessSteps()}/>
-      <ServiceUseCasePanels panels={getUseCasePanels(category)}/>
-      <ServiceIndustryShowcase category={category} panels={getUseCasePanels(category)}/>
-    </div>
-    <WhyPyOps/>
-    <div className="fd-page bd-page bd-lower wpd-page">
-      <WebClientTestimonial/>
-      <WebContact service={category.name}/>
-      <section className="bd-questions" aria-labelledby="wpd-faq-title"><div className="wrap fd-wrap bd-faq-layout">
+      ]}/>}
+      panels={getUseCasePanels(category)}
+      steps={getProcessSteps()}
+      groups={getStackGroups(category)}
+      upperClassName="fd-page bd-page wpd-page"
+      lowerClassName="fd-page bd-page bd-lower wpd-page"
+      faq={<section className="bd-questions" aria-labelledby="wpd-faq-title"><div className="wrap fd-wrap bd-faq-layout">
         <div className="bd-faq-copy"><p className="fd-label">Frequently Asked Questions</p><h2 id="wpd-faq-title">FAQs</h2><p>Find quick answers to common questions about our WordPress development services.</p></div>
-        <div className="bd-faq-list">{faqs.map(([q,a])=><details key={q} name="wordpress-faq"><summary><span>{q}</span><span className="bd-plus" aria-hidden="true"/></summary><p>{a}</p></details>)}</div>
+        <div className="bd-faq-list">{faqs.map(([q,a])=><details key={q} name="wordpress-faq"><summary><span>{q}</span><span className="bd-plus" aria-hidden="true"/></summary><div className="pyops-faq-answer"><p>{a}</p></div></details>)}</div>
         <aside className="bd-consult"><div><WordPressLogo name="wordpress"/><h2>Let’s Build Your WordPress Website</h2></div><p>Share your requirements and get a custom WordPress solution today.</p><Link href={quote(category.name)}>Get a Free Consultation <span aria-hidden="true">→</span></Link></aside>
-      </div></section>
-    </div>
+      </div></section>}
+    />
   </>;
 }

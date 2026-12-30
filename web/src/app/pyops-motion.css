@@ -1,0 +1,186 @@
+/* PyOps interaction system — existing content, illustrations and card layout
+   are preserved. Entrance animation and hover use independent properties. */
+#main { overflow-x: clip; }
+.pyops-scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60;
+  background: linear-gradient(90deg,#7616b5,#b72079,#a875e6);
+  transform: scaleX(var(--pyops-scroll-progress,0)); transform-origin: left;
+  pointer-events: none;
+}
+@keyframes pyopsScrollRise {
+  from { opacity: 0; translate: var(--pyops-x,0px) var(--pyops-y,46px); scale: var(--pyops-scale,1); }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+#main [data-pyops-direction="left"] { --pyops-x: -90px; --pyops-y: 0px; }
+#main [data-pyops-direction="right"] { --pyops-x: 90px; --pyops-y: 0px; }
+#main [data-pyops-direction="zoom"] { --pyops-x: 0px; --pyops-y: 0px; --pyops-scale: .88; }
+html[data-pyops-motion-mode="full"] #main [data-pyops-motion="waiting"] { opacity: 0; }
+html[data-pyops-motion-mode="full"] #main [data-pyops-motion="playing"] {
+  animation: pyopsScrollRise .9s cubic-bezier(.2,.8,.2,1) var(--pyops-reveal-delay,0ms) both;
+}
+html[data-pyops-motion-mode="full"] #main [data-pyops-motion]:focus-within,
+html[data-pyops-motion-mode="full"] #main [data-pyops-motion]:target,
+html[data-pyops-motion-mode="full"] #main [data-pyops-motion]:has(:target) {
+  animation: none; opacity: 1; translate: none; scale: 1;
+}
+@media(max-width:767px) {
+  #main :is([data-pyops-direction="left"],[data-pyops-direction="right"]) { --pyops-x:0px; --pyops-y:46px; }
+}
+
+/* Hover movement is CSS-only: it still works even before the reveal controller
+   hydrates. Keep card text readable and change the icon rather than painting
+   the entire card a dark color. All effects use existing PyOps color tones. */
+#main :is(.ps-card,.wd-service-card,.fd-service-card,.pw-benefit,.pyops-stack-card,.wdp-card,
+  .px-industry-grid>li,.suc-tile,.wis-tab,.website-pricing-card,.card:not(form),
+  .company-principles>article,.company-policy-grid>article,.fd-benefits>li,.wd-benefits>li,
+  .wsh-benefits>li,.bd-use-grid>*,.bd-industry-grid>*,.wts-tools>li,.fd-tech-grid>li,
+  .pyops-roadmap-list>li,.pyops-process-list>li,[data-motion-card],[data-engagement-category] ul>li) {
+  --motion-accent: var(--tone,var(--wd-accent,var(--accent,var(--wdp-color,#7616b5))));
+  --motion-accent-end: #b72079;
+  transition: transform .32s cubic-bezier(.2,.8,.2,1), box-shadow .32s ease, border-color .32s ease, background .32s ease, color .32s ease;
+}
+#main :is(.ps-card-link,.wd-service-card,.fd-service-card,.px-industry-grid>li>a,.suc-tile) {
+  position:relative;
+}
+#main :is(.ps-card-link,.wd-service-card,.fd-service-card,.px-industry-grid>li>a,.suc-tile)::after {
+  content:""; display:block; position:absolute; z-index:3; pointer-events:none;
+  inset:0 5% auto; height:3px; border-radius:0 0 5px 5px;
+  background:linear-gradient(90deg,var(--motion-accent,#7616b5),var(--motion-accent-end,#b72079));
+  transform:scaleX(0); transform-origin:left center; opacity:0;
+  transition:transform .36s cubic-bezier(.2,.8,.2,1),opacity .2s ease;
+}
+#main :is(.ps-icon,.wd-service-icon,.fd-service-icon,.pw-icon,.pyops-stack-symbol,.wdp-art-main,
+  .px-industry-icon,.suc-tile-icon,.wis-tab-icon,.website-pricing-icon,.wts-group-icon,
+  .ph-step-icon,.roadmap-icon,.icon-box,.wfq-category-icon) {
+  transition:transform .38s cubic-bezier(.2,.8,.2,1),background .3s ease,color .25s ease,box-shadow .3s ease;
+  transform-origin:center;
+}
+#main :is(.ps-icon,.wd-service-icon,.fd-service-icon,.pw-icon,.pyops-stack-symbol,.wdp-art-main,
+  .px-industry-icon,.suc-tile-icon,.wis-tab-icon,.website-pricing-icon,.wts-group-icon,
+  .ph-step-icon,.roadmap-icon,.icon-box) svg {
+  transition:color .25s ease,transform .38s cubic-bezier(.2,.8,.2,1);
+}
+@media (hover:hover) and (pointer:fine) {
+  #main :is(.ps-card,.wd-service-card,.fd-service-card,.pw-benefit,.pyops-stack-card,.wdp-card,
+    .px-industry-grid>li,.suc-tile,.wis-tab,.website-pricing-card,.card:not(form),
+    .company-principles>article,.company-policy-grid>article,.fd-benefits>li,.wd-benefits>li,
+    .wsh-benefits>li,.bd-use-grid>*,.bd-industry-grid>*,.wts-tools>li,.fd-tech-grid>li,
+    .pyops-roadmap-list>li,.pyops-process-list>li,[data-motion-card],[data-engagement-category] ul>li):is(:hover,:focus-within) {
+    transform:translateY(-6px);
+    box-shadow:inset 0 3px 0 var(--motion-accent,#7616b5),0 15px 28px #52417d25;
+    border-color:color-mix(in srgb,var(--motion-accent,#7616b5) 50%,#e6e2ec);
+  }
+  #main :is(.ps-card-link,.wd-service-card,.fd-service-card,.px-industry-grid>li>a,.suc-tile):is(:hover,:focus-within)::after {
+    transform:scaleX(1); opacity:1;
+  }
+  #main .wd-service-card:is(:hover,:focus-visible) {
+    background:#fff; color:#15223e;
+  }
+  #main .wd-service-card:is(:hover,:focus-visible) .wd-service-copy p { color:#526176; }
+  #main :is(.ps-card,.wd-service-card,.fd-service-card,.pw-benefit,.pyops-stack-card,.wdp-card,
+    .px-industry-grid>li,.suc-tile,.wis-tab,.website-pricing-card,.card,.wts-group,.pyops-roadmap-list>li,
+    .pyops-process-list>li):is(:hover,:focus-within) :is(.ps-icon,.wd-service-icon,.fd-service-icon,
+    .pw-icon,.pyops-stack-symbol,.wdp-art-main,.px-industry-icon,.suc-tile-icon,.wis-tab-icon,
+    .website-pricing-icon,.wts-group-icon,.ph-step-icon,.roadmap-icon,.icon-box) {
+    transform:rotate(-8deg) scale(1.12);
+    background:linear-gradient(135deg,var(--motion-accent,#7616b5),var(--motion-accent-end,#b72079));
+    color:white; box-shadow:0 7px 15px #6e279942;
+  }
+  #main :is(.ps-card,.wd-service-card,.fd-service-card,.pw-benefit,.pyops-stack-card,.wdp-card,
+    .px-industry-grid>li,.suc-tile,.wis-tab,.website-pricing-card,.card,.wts-group,.pyops-roadmap-list>li,
+    .pyops-process-list>li):is(:hover,:focus-within) :is(.ps-icon,.wd-service-icon,.fd-service-icon,
+    .pw-icon,.pyops-stack-symbol,.wdp-art-main,.px-industry-icon,.suc-tile-icon,.wis-tab-icon,
+    .website-pricing-icon,.wts-group-icon,.ph-step-icon,.roadmap-icon,.icon-box) svg { color:white; }
+  #main :is(.fd-benefits>li,.wd-benefits>li,.wsh-benefits>li,.bd-use-grid>*,.bd-industry-grid>*,
+    .wts-tools>li,.fd-tech-grid>li,.pyops-stack-card>ul>li):is(:hover,:focus-within) > :is(svg,img,.technology-logo) {
+    transform:rotate(-7deg) scale(1.16); transition:transform .3s ease;
+  }
+  #main :is(.ps-card,.wd-service-card,.suc-tile):is(:hover,:focus-within) :is(.ps-arrow,.wd-service-arrow) {
+    transform:translateX(3px);transition:transform .28s ease;
+  }
+}
+
+/* CMS Included badge only — the card and its content stay unshimmered. */
+.website-pricing-card[data-plan="dynamic"] { isolation:isolate; }
+.website-pricing-badge {
+  z-index:6; overflow:hidden; isolation:isolate;
+  animation:pyopsCmsBadge 4s ease-in-out infinite;
+}
+.website-pricing-badge > span { position:relative; z-index:1; }
+.website-pricing-badge::before {
+  content:""; position:absolute; top:-50%; bottom:-50%; left:-90%; width:55%;
+  pointer-events:none; z-index:0; transform:skewX(-20deg); opacity:0;
+  background:linear-gradient(90deg,transparent,#ffffff50 25%,#ffffffb0 50%,#ffffff50 75%,transparent);
+  animation:pyopsCmsBadgeSweep 4s linear infinite;
+}
+@keyframes pyopsCmsBadgeSweep {
+  0% {left:-90%;opacity:1;} 25% {left:145%;opacity:1;} 26%,100% {left:145%;opacity:0;}
+}
+@keyframes pyopsCmsBadge {
+  0%,32%,100% {box-shadow:0 3px 7px #6825bf25;}
+  13% {box-shadow:0 0 12px 2px #a75aee80;}
+}
+
+/* Always-visible, fully expanding answers; independent from scroll motion.
+   Dedicated answer wrapper prevents inherited direct-p sizing/clipping rules. */
+#main :is(.px-faq-list,.wfq-items,.bd-faq-list) { min-width:0; grid-auto-rows:auto; align-items:start; overflow:visible; }
+#main :is(.px-faq-list,.wfq-items,.bd-faq-list) details {
+  display:block; position:relative; min-width:0; height:auto; max-height:none;
+  overflow:visible; opacity:1; transform:none; translate:none;
+}
+#main :is(.px-faq-list,.wfq-items,.bd-faq-list) summary {
+  list-style:none; min-width:0; height:auto; max-height:none; overflow:visible;
+}
+#main :is(.px-faq-list,.wfq-items,.bd-faq-list) summary>span { min-width:0; overflow-wrap:anywhere; }
+#main :is(.px-faq-list,.wfq-items,.bd-faq-list) details[open]>summary { border-radius:10px 10px 0 0; }
+#main details:not([open])>.pyops-faq-answer { display:none; }
+#main details[open]>.pyops-faq-answer {
+  display:block; position:static; width:auto; height:auto; max-height:none; min-height:0;
+  overflow:visible; opacity:1; visibility:visible; transform:none;
+  padding:14px 18px 17px; margin:0; border-top:1px solid #e5dfee;
+  border-radius:0 0 10px 10px; background:#faf8fd; color:#273348;
+}
+#main details[open]>.pyops-faq-answer p {
+  display:block; position:static; height:auto; max-height:none; margin:0; padding:0;
+  opacity:1; visibility:visible; overflow:visible; color:#273348;
+  font-size:clamp(15px,1.15vw,16px); line-height:1.72; font-weight:400;
+  white-space:normal; overflow-wrap:anywhere; -webkit-line-clamp:unset;
+}
+#main .px-faq-reference details[open]>.pyops-faq-answer { border-radius:0 0 15px 15px; padding:16px 22px 20px; }
+#main .wfq-groups { align-items:start; }
+#main .wfq-group { height:auto; max-height:none; overflow:visible; }
+@media(max-width:639px) {
+  #main details[open]>.pyops-faq-answer,#main .px-faq-reference details[open]>.pyops-faq-answer { padding:13px 14px 15px; }
+}
+
+/* Header and footer render the same component, with identical font/color/size
+   definitions at every breakpoint. Only the surrounding logo layout differs. */
+.reference-header .pyops-brand-wordmark, .pyops-footer .pyops-brand-wordmark {
+  display:flex; flex-direction:column; white-space:nowrap; min-width:0; border:0; padding:0;
+}
+.reference-header .pyops-brand-wordmark strong,.pyops-footer .pyops-brand-wordmark strong {
+  font-family:var(--font-display); font-size:32px; font-weight:800; line-height:1;
+  letter-spacing:-.045em; white-space:nowrap;
+}
+.reference-header .pyops-brand-wordmark small,.pyops-footer .pyops-brand-wordmark small {
+  display:block; font-family:var(--font-sans); font-size:9px; font-weight:650; line-height:1.3;
+  letter-spacing:.17em; margin-top:5px; color:#334155; white-space:nowrap;
+}
+@media(max-width:1279px) {
+  .reference-header .pyops-brand-wordmark strong,.pyops-footer .pyops-brand-wordmark strong { font-size:28px; }
+}
+@media(max-width:639px) {
+  .reference-header .pyops-brand-wordmark strong,.pyops-footer .pyops-brand-wordmark strong { font-size:24px; }
+  .reference-header .pyops-brand-wordmark small,.pyops-footer .pyops-brand-wordmark small { font-size:8px; }
+}
+@media(max-width:359px) {
+  .reference-header .pyops-brand-wordmark strong,.pyops-footer .pyops-brand-wordmark strong { font-size:21px; }
+  .reference-header .pyops-brand-wordmark small,.pyops-footer .pyops-brand-wordmark small { font-size:7px; }
+}
+/* Default reduced-motion behavior — user can explicitly preview with ?motion=on. */
+@media(prefers-reduced-motion:reduce) {
+  html:not([data-pyops-motion-mode="full"]) .website-pricing-badge,
+  html:not([data-pyops-motion-mode="full"]) .website-pricing-badge::before { animation:none; }
+  html:not([data-pyops-motion-mode="full"]) #main :is([data-pyops-motion],[data-pyops-card]) { opacity:1; translate:none; scale:1; animation:none; }
+  html:not([data-pyops-motion-mode="full"]) #main :is([data-pyops-card],[data-pyops-card] *) { transform:none; }
+}

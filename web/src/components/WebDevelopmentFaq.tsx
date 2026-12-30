@@ -42,7 +42,7 @@ export default function WebDevelopmentFaq({faqGroups = groups, intro = "Find qui
         <div className="wfq-groups">
           {faqGroups.map((group,i)=><article className="wfq-group" key={group.title} data-tone={group.tone}>
             <h3><span className="wfq-category-icon"><Icon name={group.icon}/></span>{group.title}</h3>
-            <div className="wfq-items">{group.items.map(([question,answer],j)=><details key={question} name={`web-faq-${i}`} open={i===0&&j===0}><summary><span>{question}</span><span className="wfq-plus" aria-hidden="true"/></summary><p>{answer}</p></details>)}</div>
+            <div className="wfq-items">{group.items.map(([question,answer],j)=><details key={question} name={`web-faq-${i}`} open={i===0&&j===0}><summary><span>{question}</span><span className="wfq-plus" aria-hidden="true"/></summary><div className="pyops-faq-answer"><p>{answer}</p></div></details>)}</div>
           </article>)}
         </div>
       </div>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BrandWordmark from "./BrandWordmark";
 import { site, industries, technologies } from "@/lib/site";
 import { getServices } from "@/lib/content";
 
@@ -33,7 +34,7 @@ export default async function Footer() {
           <div className="pf-identity">
             <Link href="/" className="pf-brand" aria-label="PyOps Tech Solutions home">
               <img className="pyops-logo-mark" src="/pyops-company-logo.webp" alt="" width={200} height={200}/>
-              <span className="pf-wordmark"><strong><span className="pyops-name-py">Py</span><span className="pyops-name-ops">Ops.</span></strong><small>TECH SOLUTIONS</small></span>
+              <BrandWordmark className="pf-wordmark"/>
             </Link>
             <p className="pf-tagline">{site.tagline}.</p>
             <div className="pf-social-block">

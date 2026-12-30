@@ -1,13 +1,8 @@
 import Link from "next/link";
+import ServicePageContent from "./ServicePageContent";
 import { Icon } from "./Icon";
-import WebIndustrySolutions from "./WebIndustrySolutions";
-import WebDevelopmentProcess from "./WebDevelopmentProcess";
-import WebTechStack from "./WebTechStack";
-import WhyPyOps from "./WhyPyOps";
-import ServiceUseCasePanels, { defaultUseCasePanels } from "./ServiceUseCasePanels";
+import { defaultUseCasePanels } from "./ServiceUseCasePanels";
 import ServiceCards from "./ServiceCards";
-import WebClientTestimonial from "./WebClientTestimonial";
-import WebContact from "./WebContact";
 import WebDevelopmentFaq from "./WebDevelopmentFaq";
 import { JsonLd } from "./ui";
 import { site } from "@/lib/site";
@@ -67,17 +62,9 @@ export default function WebsiteDevelopment({ category }: { category: Category })
         <WebArtwork/>
       </div>
     </section>
-    <ServiceCards category={category} description="From custom websites to modern web applications, we build secure, scalable and business-focused web solutions tailored to your needs." cards={category.services.map(service=>{
+    <ServicePageContent category={category} websiteReference panels={defaultUseCasePanels(category)} cards={<ServiceCards category={category} description="From custom websites to modern web applications, we build secure, scalable and business-focused web solutions tailored to your needs." cards={category.services.map(service=>{
       const { icon, tone } = serviceStyles[service.slug] ?? {icon:"layout",tone:"blue"};
       return {title:service.name,description:service.summary,href:`${path}/${service.slug}`,icon:<ServiceIcon name={icon}/>,tone};
-    })}/>
-    <ServiceUseCasePanels panels={defaultUseCasePanels(category)}/>
-    <WebIndustrySolutions/>
-    <WebDevelopmentProcess/>
-    <WebTechStack/>
-    <WhyPyOps/>
-    <WebClientTestimonial/>
-    <WebContact/>
-    <WebDevelopmentFaq/>
+    })}/>} faq={<WebDevelopmentFaq/>}/>
   </>;
 }

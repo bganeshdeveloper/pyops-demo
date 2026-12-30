@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/space-grotesk";
 import "./globals.css";
+import "./pyops-motion.css";
+import "./reference-pages.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Floating from "@/components/Floating";

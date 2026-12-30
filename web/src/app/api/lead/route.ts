@@ -3,8 +3,10 @@ export async function POST(req: Request) {
   const origin = req.headers.get("origin");
   if (origin && new URL(origin).host !== req.headers.get("host")) return fail("Forbidden", 403);
   if (!req.headers.get("content-type")?.includes("application/json")) return fail("Unsupported request", 415);
+  const length=Number(req.headers.get("content-length")||"0");
+  if(length>3_000_000)return fail("Request too large",413);
   const body = await req.text();
-  if (body.length > 20_000) return fail("Request too large", 413);
+  if (body.length > 3_000_000) return fail("Request too large", 413);
   if (!process.env.API_URL || !process.env.INTERNAL_KEY) return fail("Enquiries are not configured yet.", 503);
   try {
     // Your reverse proxy must overwrite X-Real-IP, otherwise visitors can spoof it.

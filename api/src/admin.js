@@ -13,7 +13,7 @@ fs.mkdirSync(UPLOADS, { recursive: true });
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 2 * 1024 * 1024, files: 1, fields: 30, fieldSize: 100_000 } });
 
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-const can = (user, area) => user.role === "admin" || (user.role === "sales" ? area === "leads" : area !== "leads" && area !== "users");
+const can = (user, area) => user.role === "admin" || (user.role === "sales" ? ["leads","newsletter"].includes(area) : !["leads","newsletter","users"].includes(area));
 
 // type: text | area | check | select | image | password
 const F = (name, type = "text", extra = {}) => ({ name, type, ...extra });
@@ -21,6 +21,7 @@ const slug = F("slug", "text", { pattern: /^[a-z0-9-]{1,120}$/, required: true }
 const seoF = [F("seo_title"), F("seo_description")];
 const R = {
   leads: { title: "name", noCreate: true, fields: [F("status", "select", { options: ["new", "contacted", "qualified", "won", "lost"] }), F("notes", "area")], show: ["type", "name", "email", "phone", "company", "service", "budget", "timeline", "message", "created_at"] },
+  newsletter: { title: "email", noCreate: true, fields: [F("notes", "area")], show: ["email","created_at"] },
   services: { title: "name", fields: [F("category_id", "select", { required: true }), slug, F("name", "text", { required: true }), F("summary", "area", { required: true }), F("body", "area"), ...seoF, F("published", "check")] },
   projects: { title: "title", stamp: true, fields: [slug, F("title", "text", { required: true }), F("summary", "area", { required: true }), F("body", "area", { required: true }), F("tags"), F("url", "text", { pattern: /^(https?:\/\/\S+)?$/ }), F("image", "image"), ...seoF, F("published", "check")] },
   posts: { title: "title", stamp: true, fields: [slug, F("title", "text", { required: true }), F("summary", "area", { required: true }), F("body", "area", { required: true }), F("author"), F("tags"), F("image", "image"), ...seoF, F("published", "check")] },
@@ -98,15 +99,24 @@ async function render(req, row, error) {
     if (f.type === "password") return `<label>Password (12+ characters${row.id ? ", blank keeps current" : ""})<input type="password" name="password" autocomplete="new-password" minlength="12" maxlength="72"></label>`;
     return `<label>${label}<input name="${f.name}" value="${esc(v)}" maxlength="300" ${req_}></label>`;
   };
+  const attachment = t === "leads" && row.id ? (await q("SELECT name FROM lead_attachments WHERE lead_id=$1",[row.id]))[0] : null;
+  const attachmentLink = attachment ? `<p><a href="/admin/leads/${row.id}/attachment">Download attachment: ${esc(attachment.name)}</a></p>` : "";
   const details = req.def.show && row.id ? `<dl>${req.def.show.map((k) => `<dt>${k}</dt><dd>${esc(row[k])}</dd>`).join("")}</dl>` : "";
   const multipart = req.def.fields.some((f) => f.type === "image");
   // Multipart bodies are parsed after routing, so the CSRF token is checked after multer runs.
   const del = row.id && t !== "users" ? `<form method="post" action="/admin/${t}/${row.id}/delete">${token(req)}<label class="check"><input type="checkbox" required> Confirm deletion</label><button class="danger">Delete</button></form>` : "";
-  return layout(req, `${row.id ? "Edit" : "New"} ${t}`, `${error ? `<p class="err">${esc(error)}</p>` : ""}${details}<form method="post" ${multipart ? 'enctype="multipart/form-data"' : ""}>${token(req)}${req.def.fields.map(input).join("")}<button>Save</button></form>${del}`);
+  return layout(req, `${row.id ? "Edit" : "New"} ${t}`, `${error ? `<p class="err">${esc(error)}</p>` : ""}${details}${attachmentLink}<form method="post" ${multipart ? 'enctype="multipart/form-data"' : ""}>${token(req)}${req.def.fields.map(input).join("")}<button>Save</button></form>${del}`);
 }
 
 const load = async (req) => req.params.id === "new" ? (req.def.noCreate ? null : { published: false, active: true }) : /^\d{1,9}$/.test(req.params.id) ? (await q(`SELECT * FROM ${req.params.res} WHERE id=$1`, [req.params.id]))[0] : null;
 
+r.get("/leads/:id/attachment", wrap(async (req,res)=>{
+  if(!can(req.session.user,"leads"))return res.status(403).send("Forbidden");
+  if(!/^\d{1,9}$/.test(req.params.id))return res.status(404).send("Not found");
+  const [file]=await q("SELECT name,content FROM lead_attachments WHERE lead_id=$1",[req.params.id]);
+  if(!file)return res.status(404).send("Not found");
+  res.attachment(file.name).type("application/octet-stream").send(file.content);
+}));
 r.get("/:res/:id", wrap(async (req, res) => {
   const row = await load(req);
   return row ? res.send(await render(req, row)) : res.status(404).send("Not found");

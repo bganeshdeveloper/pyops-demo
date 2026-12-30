@@ -1,14 +1,9 @@
 import Link from "next/link";
+import ServicePageContent from "./ServicePageContent";
 import { Icon } from "./Icon";
 import { JsonLd } from "./ui";
-import WhyPyOps from "./WhyPyOps";
-import ServiceUseCasePanels, { industryPanel, PanelIcon, type UseCasePanel } from "./ServiceUseCasePanels";
+import { industryPanel, PanelIcon, type UseCasePanel } from "./ServiceUseCasePanels";
 import ServiceCards, { categoryServiceCards, serviceCardTone } from "./ServiceCards";
-import ServiceIndustryShowcase from "./ServiceIndustryShowcase";
-import WebClientTestimonial from "./WebClientTestimonial";
-import WebContact from "./WebContact";
-import WebTechStack from "./WebTechStack";
-import WebDevelopmentProcess from "./WebDevelopmentProcess";
 import { groupServiceTools, serviceProcess } from "./ServiceSectionHelpers";
 import { site } from "@/lib/site";
 import type { Category } from "@/lib/content";
@@ -37,7 +32,7 @@ const processSteps = [
 ];
 const types = [["headset","Customer Support Automation","ai-chatbot-integration"],["news","Invoice & Data Extraction",""],["mail","Email & Marketing Automation","ai-content-automation"],["calendar","Scheduling & Booking","intelligent-workflow-systems"],["chart","Sales & Lead Automation","business-process-automation"],["database","Report Generation","api-based-ai-solutions"]];
 const industries = [["store","Retail & E-commerce"],["heart","Healthcare"],["graduation","Education"],["bank","Finance"],["factory","Manufacturing"],["building","Corporate"]];
-const faqs = [
+export const faqs = [
   ["What is AI automation and how can it help my business?","AI automation combines artificial intelligence with automated workflows to help handle repeatable tasks, extract information and support decisions. We assess your needs to identify suitable applications."],
   ["Which AI tools do you use for automation?","We evaluate tools such as OpenAI, Claude, Gemini, open models, cloud AI services and workflow automation platforms based on requirements, cost, privacy and performance."],
   ["Can you integrate AI with our existing systems?","Yes, where supported interfaces and appropriate permissions are available. We can integrate AI into existing applications, APIs and business workflows."],
@@ -123,24 +118,23 @@ export default function AiAutomation({category}:{category:Category}) {
         <ul className="fd-benefits" aria-label="AI automation benefits">{benefits.map(([icon,label])=><li key={label}><AiIcon name={icon}/><span>{label}</span></li>)}</ul>
       </div></section>
       <section className="fd-overview" aria-labelledby="aia-overview-title"><div className="wrap fd-wrap fd-overview-grid"><div className="aia-art aia-overview-art" aria-hidden="true"/><div className="fd-overview-copy"><p className="fd-label">Overview</p><h2 id="aia-overview-title">Intelligent Automation for <span className="aia-gradient">Modern Businesses</span></h2><p>We design and implement AI-driven automation solutions that streamline operations, reduce manual work and unlock new growth opportunities across your business.</p><ul>{["Automate repetitive & time-consuming tasks","Leverage AI for smarter workflows & insights","Integrate seamlessly with your existing tools & systems"].map(item=><li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul></div></div></section>
-      <ServiceCards category={category} cards={[
+    </div>
+    <ServicePageContent
+      category={category}
+      cards={<ServiceCards category={category} cards={[
         ...services.map((s, index)=>({title:s.title, description:s.description, href:destination(s.slug,s.title), icon:<AiIcon name={s.icon}/>, tone:serviceCardTone(s.icon,index)})),
         ...categoryServiceCards(category,extraServices),
-      ]}/>
-      <WebTechStack service={category.name} groups={getStackGroups(category)}/>
-      <WebDevelopmentProcess service={category.name} steps={getProcessSteps()}/>
-      <ServiceUseCasePanels panels={getUseCasePanels(category)}/>
-      <ServiceIndustryShowcase category={category} panels={getUseCasePanels(category)}/>
-    </div>
-    <WhyPyOps/>
-    <div className="fd-page bd-page bd-lower aia-page">
-      <WebClientTestimonial/>
-      <WebContact service={category.name}/>
-      <section className="bd-questions" aria-labelledby="aia-faq-title"><div className="wrap fd-wrap bd-faq-layout">
+      ]}/>}
+      panels={getUseCasePanels(category)}
+      steps={getProcessSteps()}
+      groups={getStackGroups(category)}
+      upperClassName="fd-page bd-page aia-page"
+      lowerClassName="fd-page bd-page bd-lower aia-page"
+      faq={<section className="bd-questions" aria-labelledby="aia-faq-title"><div className="wrap fd-wrap bd-faq-layout">
         <div className="bd-faq-copy"><p className="fd-label">Frequently Asked Questions</p><h2 id="aia-faq-title">FAQs</h2><p>Find quick answers to common questions about our AI automation services.</p></div>
-        <div className="bd-faq-list">{faqs.map(([q,a])=><details key={q} name="ai-faq"><summary><span>{q}</span><span className="bd-plus" aria-hidden="true"/></summary><p>{a}</p></details>)}</div>
+        <div className="bd-faq-list">{faqs.map(([q,a])=><details key={q} name="ai-faq"><summary><span>{q}</span><span className="bd-plus" aria-hidden="true"/></summary><div className="pyops-faq-answer"><p>{a}</p></div></details>)}</div>
         <aside className="bd-consult"><div><AiIcon name="chip"/><h2>Let’s Automate Your Business with AI</h2></div><p>Share your requirements and get a custom AI automation solution today.</p><Link href={quote(category.name)}>Get a Free Consultation <span aria-hidden="true">→</span></Link></aside>
-      </div></section>
-    </div>
+      </div></section>}
+    />
   </>;
 }

@@ -1,15 +1,11 @@
 import Link from "next/link";
+import ServicePageContent from "./ServicePageContent";
+import ServicePageFaq from "./ServicePageFaq";
 import { Icon } from "./Icon";
 import { TechnologyLogo } from "./TechnologyLogo";
 import { JsonLd } from "./ui";
-import WhyPyOps from "./WhyPyOps";
-import ServiceUseCasePanels, { defaultUseCasePanels } from "./ServiceUseCasePanels";
+import { defaultUseCasePanels } from "./ServiceUseCasePanels";
 import ServiceCards, { categoryServiceCards, serviceCardTone } from "./ServiceCards";
-import ServiceIndustryShowcase from "./ServiceIndustryShowcase";
-import WebClientTestimonial from "./WebClientTestimonial";
-import WebContact from "./WebContact";
-import WebTechStack from "./WebTechStack";
-import WebDevelopmentProcess from "./WebDevelopmentProcess";
 import { groupServiceTools, serviceProcess } from "./ServiceSectionHelpers";
 import { site } from "@/lib/site";
 import type { Category } from "@/lib/content";
@@ -78,6 +74,13 @@ export function getProcessSteps() {return serviceProcess(steps,name=><FrontendIc
 
 export const getUseCasePanels = defaultUseCasePanels;
 
+export const faqs = [
+  ["Which frontend technologies do you work with?", "We choose the appropriate frontend technology for the project, with options such as React, Next.js, Angular, Vue.js, TypeScript and Tailwind CSS."],
+  ["Will my interface support mobile and desktop devices?", "We design responsive interfaces and agree the browsers, screen sizes and usability checks to be included in testing."],
+  ["Can you connect a new frontend to an existing backend?", "We review your existing endpoints, authentication and data requirements, then plan and test the integrations."],
+  ["Can you improve an existing frontend?", "We assess the current UI, performance and maintainability, then agree the scope of modernization or incremental improvements."],
+];
+
 export default function FrontendDevelopment({category}:{category:Category}) {
   const path=`/services/${category.slug}`;
   const quote=(name:string)=>`/quote?service=${encodeURIComponent(name)}`;
@@ -102,17 +105,19 @@ export default function FrontendDevelopment({category}:{category:Category}) {
         <OverviewArt/>
         <div className="fd-overview-copy"><p className="fd-label">Overview</p><h2 id="fd-overview-title">Modern Frontend Solutions for Scalable Web Apps</h2><p>We create engaging, accessible and high-performing interfaces using modern frontend frameworks. From dynamic web apps to enterprise dashboards, we focus on clean code, thoughtful design and seamless user experiences.</p><ul>{["User-centric, intuitive interfaces","Optimized for performance and speed","Seamless integration with backend systems"].map(item=><li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul></div>
       </div></section>
-      <WebTechStack service={category.name} groups={getStackGroups(category)}/>
-      <ServiceCards category={category} cards={[
+    </div>
+    <ServicePageContent
+      category={category}
+      cards={<ServiceCards category={category} cards={[
         ...solutions.map((s, index)=>({title:s.title, description:s.description, href:destination(s.slug,s.title), icon:<FrontendIcon name={s.icon}/>, tone:serviceCardTone(s.icon,index)})),
         ...categoryServiceCards(category,extraServices),
-      ]}/>
-      <WebDevelopmentProcess service={category.name} steps={getProcessSteps()}/>
-      <ServiceUseCasePanels panels={getUseCasePanels(category)}/>
-      <ServiceIndustryShowcase category={category} panels={getUseCasePanels(category)}/>
-    </div>
-    <WhyPyOps/>
-    <WebClientTestimonial/>
-      <WebContact service={category.name}/>
+      ]}/>}
+      panels={getUseCasePanels(category)}
+      steps={getProcessSteps()}
+      groups={getStackGroups(category)}
+      upperClassName="fd-page"
+      lowerClassName="fd-page"
+      faq={<ServicePageFaq service={category.name} categoryName={category.name} categoryQuestions={faqs}/>}
+    />
   </>;
 }

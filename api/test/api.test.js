@@ -16,7 +16,7 @@ test("api and admin", async (t) => {
   t.after(async () => { server.close(); await pool.end(); });
 
   const lead = (body, key = "k".repeat(40), ip = "1.1.1.1") => fetch(`${base}/v1/leads`, { method: "POST", headers: { "Content-Type": "application/json", "X-Internal-Key": key, "X-Client-IP": ip }, body: JSON.stringify(body) });
-  const good = { type: "quote", name: "Test <script>alert(1)</script>", email: "a@b.co", phone: "1234567890", company: "Test Company", service: "Website Development", budget: "INR 10000", timeline: "4 weeks", message: "I need a website please", consent: "yes" };
+  const good = { type: "quote", name: "Test <script>alert(1)</script>", email: "a@b.co", phone: "1234567890", service: "Website Development", budget: "10000", timeline: "4 weeks", message: "I need a website please", consent: "yes" };
 
   await t.test("services seeded once", async () => {
     const d = await (await fetch(`${base}/v1/services`)).json();
@@ -28,7 +28,13 @@ test("api and admin", async (t) => {
     assert.equal((await lead({ ...good, email: "no" }, undefined, "2.2.2.2")).status, 422);
     assert.equal((await lead({ ...good, budget: "   " }, undefined,"3.3.3.3")).status,422);
     assert.equal((await lead({ ...good, type:"contact", source:"service", phone:"", timeline:"", budget:"" }, undefined,"3.3.3.4")).status,422);
-    assert.equal((await lead({ ...good, type:"contact", source:"service", phone:"", timeline:"" }, undefined,"3.3.3.5")).status,201);
+    assert.equal((await lead({ ...good, type:"contact", source:"service", phone:"", timeline:"" }, undefined,"3.3.3.5")).status,422);
+    assert.equal((await lead({ ...good, type:"contact", source:"service", timeline:"" }, undefined,"3.3.3.7")).status,201);
+    assert.equal((await lead({ ...good, budget:"1e5" }, undefined,"3.3.3.8")).status,422);
+    assert.equal((await lead({ ...good, phone:"123abc7890" }, undefined,"3.3.3.9")).status,422);
+    assert.equal((await lead({ ...good, phone:"12345678901" }, undefined,"3.3.3.11")).status,422);
+    assert.equal((await lead({ ...good, phone:"123456789" }, undefined,"3.3.3.12")).status,422);
+    assert.equal((await lead({ ...good, type:"contact", budget:"", service:"", timeline:"" }, undefined,"3.3.3.10")).status,201);
     assert.equal((await lead({ ...good, type:"contact", phone:"" }, undefined,"3.3.3.6")).status,422);
     assert.equal((await lead(good)).status, 201);
     for (let i = 0; i < 4; i++) await lead(good);
@@ -60,6 +66,26 @@ test("api and admin", async (t) => {
     const editor = await client("editor@t.test");
     assert.equal((await editor.call("/admin/leads")).status, 403);
     assert.equal((await editor.call("/admin/posts/new", { title: "x" })).status, 403);
+  });
+  await t.test("private quote attachments and newsletter signups",async()=>{
+    const marker=`attachment-${Date.now()}@t.test`;
+    const content=Buffer.from("%PDF-1.4\nTest quote attachment");
+    const attached={...good,email:marker,attachment:{name:"brief.pdf",base64:content.toString("base64")}};
+    assert.equal((await lead(attached,undefined,"5.5.5.1")).status,201);
+    const [stored]=await q("SELECT l.id,a.name,a.content FROM leads l JOIN lead_attachments a ON a.lead_id=l.id WHERE l.email=$1",[marker]);
+    assert.equal(stored.name,"brief.pdf");assert.deepEqual(stored.content,content);
+    assert.equal((await lead({...attached,attachment:{name:"brief.pdf",base64:Buffer.from("not pdf").toString("base64")}},undefined,"5.5.5.2")).status,422);
+    const a=await client("admin@t.test"),editor=await client("editor@t.test");
+    assert.equal((await a.call(`/admin/leads/${stored.id}/attachment`)).status,200);
+    assert.equal((await editor.call(`/admin/leads/${stored.id}/attachment`)).status,403);
+    const subscribe=(key,email)=>fetch(`${base}/v1/newsletter`,{method:"POST",headers:{"Content-Type":"application/json","X-Internal-Key":key,"X-Client-IP":"6.6.6.1"},body:JSON.stringify({email})});
+    assert.equal((await subscribe("wrong",marker)).status,401);
+    assert.equal((await subscribe("k".repeat(40),"bad")).status,422);
+    assert.equal((await subscribe("k".repeat(40),marker)).status,201);
+    assert.equal((await subscribe("k".repeat(40),marker)).status,201);
+    assert.equal((await q("SELECT email FROM newsletter WHERE email=$1",[marker])).length,1);
+    assert.equal((await a.call("/admin/newsletter")).status,200);
+    assert.equal((await editor.call("/admin/newsletter")).status,403);
   });
   await t.test("publishing content and upload validation", async () => {
     const a = await client("admin@t.test");

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { Icon } from "./Icon";
+import NumericLeadInput, { isValidBudget, isValidPhone } from "./NumericLeadInput";
 
 const paths: Record<string,string> = {
   mail:"M3 5h18v14H3zM3 5l9 8 9-8",
@@ -24,13 +25,15 @@ export default function WebContact({service = "Website Development"}: {service?:
     if(status==="sending") return;
     const form=new FormData(e.currentTarget);
     const read=(name:string)=>String(form.get(name)||"").trim();
-    const first=read("firstName"),budget=read("budget"),email=read("email"),company=read("company"),message=read("message");
-    if(first.length<2||!budget||!email||!company||message.length<10||read("consent")!=="yes") {
+    const first=read("firstName"),budget=read("budget"),phone=read("phone"),email=read("email"),message=read("message");
+    if(!isValidPhone(phone)){setError("Enter a phone number with exactly 10 digits, without spaces or symbols.");return;}
+    if(!isValidBudget(budget)){setError("Enter a positive whole-number budget in INR (up to 12 digits).");return;}
+    if(first.length<2||!budget||!email||message.length<10||read("consent")!=="yes") {
       setError("Please complete all fields and confirm the consent checkbox.");return;
     }
     setStatus("sending");setError("");
     try{
-      const response=await fetch("/api/lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"contact",source:"service",name:first,email,company,service,budget,message,consent:"yes",website:read("website")})});
+      const response=await fetch("/api/lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"contact",source:"service",name:first,email,phone,service,budget,message,consent:"yes",website:read("website")})});
       if(response.ok){setStatus("sent");return;}
       const data=await response.json().catch(()=>null);
       setError(typeof data?.error==="string"?data.error:"Unable to send your message. Please try again.");
@@ -51,9 +54,9 @@ export default function WebContact({service = "Website Development"}: {service?:
           {status==="sent" ? <div className="wlc-success" role="status"><ContactIcon name="shield"/><strong>Thank you!</strong><p>Your enquiry has been received.</p><button type="button" onClick={()=>setStatus("idle")}>Send another message</button></div> :
             <form className="wlc-form" onSubmit={submit}>
               <label>First name*<span className="wlc-field"><ContactIcon name="user"/><input name="firstName" required minLength={2} maxLength={100} autoComplete="given-name" placeholder="Enter your first name"/></span></label>
-              <label>Budget*<span className="wlc-field"><ContactIcon name="budget"/><input name="budget" required maxLength={80} placeholder="Enter your estimated budget"/></span></label>
+              <label>Phone number*<span className="wlc-field"><ContactIcon name="phone"/><NumericLeadInput name="phone" autoComplete="tel-national" placeholder="Enter 10 digits"/></span></label>
               <label>Company email*<span className="wlc-field"><ContactIcon name="mail"/><input name="email" type="email" required maxLength={200} autoComplete="email" placeholder="Enter your company email"/></span></label>
-              <label>Company name*<span className="wlc-field"><ContactIcon name="building"/><input name="company" required maxLength={150} autoComplete="organization" placeholder="Enter your company name"/></span></label>
+              <label>Budget (INR)*<span className="wlc-field"><ContactIcon name="budget"/><NumericLeadInput name="budget" placeholder="Enter amount in INR"/></span></label>
               <label className="wlc-full">How can we help?*<span className="wlc-field wlc-textarea"><ContactIcon name="message"/><textarea name="message" rows={4} required minLength={10} maxLength={4000} placeholder="Tell us about your project, requirements or goals…"/></span></label>
               <input className="wlc-honeypot" name="website" aria-hidden="true" tabIndex={-1} autoComplete="off"/>
               <div className="wlc-privacy wlc-full"><span className="wlc-lock"><ContactIcon name="lock"/></span><div><p>We use the information you submit to respond to your enquiry. For more details, please read our <Link href="/privacy-policy">Privacy Policy</Link>.</p><label className="wlc-consent"><input name="consent" type="checkbox" value="yes" required/><span>I agree to be contacted about my enquiry.</span></label></div></div>
